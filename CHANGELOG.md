@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.1](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.0...v1.3.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency coverage to v7.18.0 ([#298](https://github.com/jrjohn/arcana-cloud-python/issues/298)) ([ac16664](https://github.com/jrjohn/arcana-cloud-python/commit/ac166648e7897abf411bf075e6e00a9881e83dcc))
+* **deps:** update dependency flask-marshmallow to v1.6.0 ([#299](https://github.com/jrjohn/arcana-cloud-python/issues/299)) ([06056fc](https://github.com/jrjohn/arcana-cloud-python/commit/06056fced122692c39090b5fc7783c6f853a086f))
+
 ## [1.3.0](https://github.com/jrjohn/arcana-cloud-python/compare/v1.2.2...v1.3.0) (2026-11-25)
 
 
