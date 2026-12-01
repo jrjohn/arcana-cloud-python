@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.3.3](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.2...v1.3.3) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency grpcio-tools to v1.86.0 ([#303](https://github.com/jrjohn/arcana-cloud-python/issues/303)) ([5bbe295](https://github.com/jrjohn/arcana-cloud-python/commit/5bbe295b5bc4886e249cb509dfdf3281262da92f))
+* **readme:** point gRPC badge at the committed 1.86.0 svg [skip ci] ([baa53a2](https://github.com/jrjohn/arcana-cloud-python/commit/baa53a22adf1f9725adae9a2bb8c08b745c6ecbe))
+
+
+### Documentation
+
+* **readme:** sync version badges with config [skip ci] ([510e46e](https://github.com/jrjohn/arcana-cloud-python/commit/510e46ea046b7e3ab6803712f447b20c18a32b01))
+
 ## [1.3.2](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.1...v1.3.2) (2026-11-30)
 
 
