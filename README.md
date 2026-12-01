@@ -4,7 +4,7 @@
 [![Architecture Rating](.github/badges/architecture-rating-9-2-10-gold-svg-14cd4a12.svg)](#architecture-evaluation)
 [![Python](.github/badges/python-3-15-blue-svg-b08be6b1.svg)](https://www.python.org/downloads/)
 [![Flask](.github/badges/flask-3-1-3-green-svg-4fe465e2.svg)](https://flask.palletsprojects.com/)
-[![gRPC](.github/badges/grpc-1-85-4-00add8-svg-8f8b5887.svg)](https://grpc.io/)
+[![gRPC](.github/badges/grpc-1-86-0-00add8-svg-96d86196.svg)](https://grpc.io/)
 [![Architecture](.github/badges/architecture-microservices-orange-svg-efb650f0.svg)]()
 [![Tests](.github/badges/tests-628-passing-brightgreen-svg-87704286.svg)]()
 [![Coverage](.github/badges/coverage-96-5-brightgreen-svg-03ea8e16.svg)]()
