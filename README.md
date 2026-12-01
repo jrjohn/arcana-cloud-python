@@ -156,7 +156,7 @@ Enterprise-grade cloud platform with **gRPC-first architecture** (2.78x faster t
 - **Marshmallow**: 4.4.0 (Schema validation)
 
 ### Communication Layers
-- **gRPC (Default)**: 1.85.4 with Protocol Buffers 6.31.1 - 2.78x faster on average
+- **gRPC (Default)**: 1.86.0 with Protocol Buffers 6.31.1 - 2.78x faster on average
 - **HTTP REST**: Flask RESTful endpoints for external clients
 - **Performance**: gRPC delivers 6.30x speedup for point queries
 
