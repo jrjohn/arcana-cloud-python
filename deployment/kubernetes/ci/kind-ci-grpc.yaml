@@ -11,7 +11,7 @@ metadata:
 ---
 # Secret — sensitive values (avoids SonarQube kubernetes:S2068 hotspot)
 apiVersion: v1
-kind: Secret
+kind: Secret  # safe-qube:allow(kubernetes-secret-yaml) throwaway creds for ephemeral kind CI cluster only until=2027-03-01
 metadata:
   name: arcana-ci-secrets
   namespace: arcana-ci-kind-python

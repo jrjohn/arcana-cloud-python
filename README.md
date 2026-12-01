@@ -791,8 +791,8 @@ curl -X POST http://localhost:5000/api/v1/auth/register \
   "success": true,
   "message": "Registration successful",
   "data": {
-    "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
-    "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "access_token": "<ACCESS_TOKEN>",
+    "refresh_token": "<REFRESH_TOKEN>",
     "token_type": "Bearer",
     "expires_in": 3600,
     "user": {

@@ -1,0 +1,5 @@
+ignore:
+  - id: DS-0031
+    path: deployment/layered/Dockerfile.controller
+    reason: "false positive: ENV holds internal service URLs (USER_/AUTH_SERVICE_URLS), not secrets; Dockerfile has no inline comments"
+    expires: 2027-03-01
