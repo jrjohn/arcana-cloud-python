@@ -13,7 +13,7 @@ ENV DEPLOYMENT_LAYER=controller \
     SERVICE_PORT=5000
 
 # Controller-specific environment variables
-ENV USER_SERVICE_URLS=http://service-layer:5001 \
+ENV USER_SERVICE_URLS=http://service-layer:5001 \  # safe-qube:allow(DS-0031) false positive: internal service URLs, not secrets until=2027-03-01
     AUTH_SERVICE_URLS=http://service-layer:5001
 
 # Expose API port
