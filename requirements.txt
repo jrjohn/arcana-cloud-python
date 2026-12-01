@@ -44,7 +44,7 @@ python-json-logger==4.2.0
 
 # 服務間通訊（可選）
 grpcio==1.86.0
-grpcio-tools==1.85.4
+grpcio-tools==1.86.0
 
 # Transitive pin (safe-qube CVE fix)
 certifi==2026.10.18
