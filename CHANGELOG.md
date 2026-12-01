@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.3...v1.3.4) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency certifi to v2026.11.20 ([#308](https://github.com/jrjohn/arcana-cloud-python/issues/308)) ([ac8a0a0](https://github.com/jrjohn/arcana-cloud-python/commit/ac8a0a0fa767c39f0f77a1af22d531a8932fb13e))
+
 ## [1.3.3](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.2...v1.3.3) (2026-12-01)
 
 
