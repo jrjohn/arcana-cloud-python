@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.6](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.5...v1.3.6) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency cryptography to v51 ([#313](https://github.com/jrjohn/arcana-cloud-python/issues/313)) ([dd39974](https://github.com/jrjohn/arcana-cloud-python/commit/dd399746591772c1442927cd9a2e206b3530cd42))
+
 ## [1.3.5](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.4...v1.3.5) (2026-12-01)
 
 
