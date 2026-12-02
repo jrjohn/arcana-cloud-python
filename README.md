@@ -168,7 +168,7 @@ Enterprise-grade cloud platform with **gRPC-first architecture** (2.78x faster t
 
 ### Data & Caching
 - **Database**: MySQL 8.0 (via SQLAlchemy)
-- **Cache**: Redis 8.1 with connection pooling
+- **Cache**: Redis 8.2 with connection pooling
 - **Migration**: Alembic via Flask-Migrate
 
 ### Container & Orchestration
