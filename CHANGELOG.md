@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.7](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.6...v1.3.7) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps:** update dependency authlib to v1.9.11 ([#315](https://github.com/jrjohn/arcana-cloud-python/issues/315)) ([52b1fe0](https://github.com/jrjohn/arcana-cloud-python/commit/52b1fe05c5f0072f1fc28449b14036719284af0f))
+* **deps:** update dependency faker to v40.69.0 ([#316](https://github.com/jrjohn/arcana-cloud-python/issues/316)) ([b8fe57f](https://github.com/jrjohn/arcana-cloud-python/commit/b8fe57f7dd51ab239f659e8ec35f9bb957252b8f))
+
 ## [1.3.6](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.5...v1.3.6) (2026-12-02)
 
 
