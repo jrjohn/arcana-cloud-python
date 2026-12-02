@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.5](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.4...v1.3.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency anyio to v4.16.0 ([#307](https://github.com/jrjohn/arcana-cloud-python/issues/307)) ([aefa79e](https://github.com/jrjohn/arcana-cloud-python/commit/aefa79efc3bc74a7d025f88f8801e3f4c35802f7))
+* **deps:** update dependency httpx to v0.29.0 ([#310](https://github.com/jrjohn/arcana-cloud-python/issues/310)) ([f99c379](https://github.com/jrjohn/arcana-cloud-python/commit/f99c379bf6bff67cdfec276f400feccb0c8d0c99))
+
 ## [1.3.4](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.3...v1.3.4) (2026-12-01)
 
 
