@@ -20,7 +20,9 @@ data:
   DATABASE_URL: bXlzcWwrcHlteXNxbDovL2FyY2FuYTpjaV9hcmNhbmFAbXlzcWw6MzMwNi9hcmNhbmFfY2xvdWQ=
 stringData:
   DB_PASSWORD: "ci_arcana"
-  JWT_SECRET_KEY: "ci-secret-key-minimum-32-characters"
+  # Signing keys are generated per run by scripts/kind-smoke-test.sh (openssl rand)
+  JWT_SECRET_KEY: "${CI_JWT_SECRET_KEY}"
+  SECRET_KEY: "${CI_SECRET_KEY}"
   MYSQL_ROOT_PASSWORD: "ci_root"
 
 ---
@@ -36,7 +38,6 @@ data:
   COMMUNICATION_PROTOCOL: "grpc"
   MYSQL_DATABASE: "arcana_cloud"
   MYSQL_USER: "arcana"
-  SECRET_KEY: "ci-secret-key"
 
 ---
 # MySQL Service
@@ -70,9 +71,28 @@ spec:
         app: mysql
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: mysql-data
+          emptyDir: {}
+        - name: mysql-run
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
       containers:
         - name: mysql
           image: mysql:8.0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           resources:
             requests:
               cpu: "250m"
@@ -103,6 +123,13 @@ spec:
                 secretKeyRef:
                   name: arcana-ci-secrets
                   key: MYSQL_ROOT_PASSWORD
+          volumeMounts:
+            - name: mysql-data
+              mountPath: /var/lib/mysql
+            - name: mysql-run
+              mountPath: /var/run/mysqld
+            - name: tmp
+              mountPath: /tmp
           readinessProbe:
             exec:
               command: ["mysqladmin", "ping", "-h", "localhost", "-u", "arcana", "-pci_arcana"]
@@ -142,9 +169,24 @@ spec:
         app: redis
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: redis-data
+          emptyDir: {}
       containers:
         - name: redis
           image: redis:7-alpine
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           resources:
             requests:
               cpu: "100m"
@@ -154,6 +196,9 @@ spec:
               memory: "256Mi"
           ports:
             - containerPort: 6379
+          volumeMounts:
+            - name: redis-data
+              mountPath: /data
 
 ---
 # Repository Layer Service — gRPC on 50052
@@ -188,10 +233,28 @@ spec:
         app: arcana-ci-repository
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: tmp
+          emptyDir: {}
       initContainers:
         - name: db-migrate
           image: arcana-cloud-python:ci
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: Never
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           command:
             - sh
             - -c
@@ -224,8 +287,8 @@ spec:
               value: "monolithic"
             - name: SECRET_KEY
               valueFrom:
-                configMapKeyRef:
-                  name: arcana-ci-config
+                secretKeyRef:
+                  name: arcana-ci-secrets
                   key: SECRET_KEY
             - name: JWT_SECRET_KEY
               valueFrom:
@@ -242,7 +305,15 @@ spec:
       containers:
         - name: repository
           image: arcana-cloud-python:ci
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: Never
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           command: ["/app/docker/entrypoint-repository.sh"]
           resources:
             requests:
@@ -280,8 +351,8 @@ spec:
               value: "arcana-cloud-repository"
             - name: SECRET_KEY
               valueFrom:
-                configMapKeyRef:
-                  name: arcana-ci-config
+                secretKeyRef:
+                  name: arcana-ci-secrets
                   key: SECRET_KEY
             - name: JWT_SECRET_KEY
               valueFrom:
@@ -340,10 +411,28 @@ spec:
         app: arcana-ci-service
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: tmp
+          emptyDir: {}
       containers:
         - name: service
           image: arcana-cloud-python:ci
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: Never
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           command: ["/app/docker/entrypoint-service.sh"]
           resources:
             requests:
@@ -381,8 +470,8 @@ spec:
               value: "arcana-ci-repository:50052"
             - name: SECRET_KEY
               valueFrom:
-                configMapKeyRef:
-                  name: arcana-ci-config
+                secretKeyRef:
+                  name: arcana-ci-secrets
                   key: SECRET_KEY
             - name: JWT_SECRET_KEY
               valueFrom:
@@ -443,10 +532,28 @@ spec:
         app: arcana-ci-controller
     spec:
       automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: tmp
+          emptyDir: {}
       containers:
         - name: controller
           image: arcana-cloud-python:ci
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: Never
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
           resources:
             requests:
               cpu: "100m"
@@ -485,8 +592,8 @@ spec:
               value: "arcana-ci-service:50051"
             - name: SECRET_KEY
               valueFrom:
-                configMapKeyRef:
-                  name: arcana-ci-config
+                secretKeyRef:
+                  name: arcana-ci-secrets
                   key: SECRET_KEY
             - name: JWT_SECRET_KEY
               valueFrom:

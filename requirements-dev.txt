@@ -13,7 +13,6 @@ mypy==2.4.1
 coverage==7.18.0
 ruff==0.17.6
 bandit==1.9.4
-safety==3.8.1
 
 # Transitive pins (safe-qube CVE fixes; pulled by safety et al.)
 h11==0.16.0
@@ -21,3 +20,6 @@ httpx==0.29.0
 nltk==3.10.4
 anyio==4.16.0
 certifi==2026.11.20
+tqdm==4.70.1
+defusedxml==0.7.1
+idna==3.15

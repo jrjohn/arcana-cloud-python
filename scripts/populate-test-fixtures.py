@@ -131,7 +131,7 @@ def execute_sql_in_k8s(sql, namespace='arcana-cloud', database='arcana_cloud'):
     try:
         # Execute the command
         result = subprocess.run(
-            kubectl_cmd,
+            kubectl_cmd,  # safe-qube:allow(dangerous-subprocess-use-tainted-env-args) argv list, no shell; env only fills the -p value until=2027-06-01
             capture_output=True,
             text=True,
             check=True

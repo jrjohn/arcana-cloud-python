@@ -22,6 +22,9 @@ EXPOSE 5000
 # Copy controller-specific entrypoint
 COPY docker/entrypoint-controller.sh /usr/local/bin/entrypoint.sh
 
+# Base image already switches to appuser; restate it so this stage never runs as root
+USER appuser
+
 # Start Gunicorn with optimized settings for API gateway
 CMD ["gunicorn", \
      "--bind", "0.0.0.0:5000", \

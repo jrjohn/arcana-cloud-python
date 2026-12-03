@@ -9,7 +9,7 @@ Usage: fix_coverage.py <coverage.xml> <source_root>
 """
 import os
 import sys
-import xml.etree.ElementTree as ET
+import defusedxml.ElementTree as ET
 
 
 def count_lines(filepath: str) -> int:

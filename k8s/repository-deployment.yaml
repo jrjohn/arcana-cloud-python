@@ -40,7 +40,10 @@ spec:
       securityContext:
         runAsNonRoot: true
         runAsUser: 1000
+        runAsGroup: 1000
         fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
 
       # Service account
       serviceAccountName: arcana-cloud-sa
@@ -49,6 +52,11 @@ spec:
       initContainers:
         - name: wait-for-mysql
           image: busybox:1.35
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           command:
             - 'sh'
             - '-c'
@@ -63,6 +71,11 @@ spec:
       containers:
         - name: repository
           image: arcanacloud/arcana-cloud-repository-uwsgi:1.0.0
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -207,6 +220,8 @@ spec:
 
           # Volume mounts
           volumeMounts:
+            - name: tmp
+              mountPath: /tmp
             - name: logs
               mountPath: /app/logs
             - name: uploads
@@ -214,6 +229,8 @@ spec:
 
       # Volumes
       volumes:
+        - name: tmp
+          emptyDir: {}
         - name: logs
           emptyDir: {}
         - name: uploads

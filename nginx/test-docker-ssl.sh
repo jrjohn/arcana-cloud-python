@@ -289,28 +289,28 @@ test_ssl_configuration() {
     fi
 
     print_test "HTTPS endpoint is accessible"
-    if curl -k -s "$HEALTH_ENDPOINT" > /dev/null 2>&1; then
+    if curl --cacert "$SSL_DIR/cert.pem" -s "$HEALTH_ENDPOINT" > /dev/null 2>&1; then
         print_success "HTTPS endpoint is accessible"
     else
         print_error "HTTPS endpoint is not accessible"
     fi
 
     print_test "TLSv1.2 is supported"
-    if curl --tlsv1.2 -k -s "$HEALTH_ENDPOINT" > /dev/null 2>&1; then
+    if curl --tlsv1.2 --cacert "$SSL_DIR/cert.pem" -s "$HEALTH_ENDPOINT" > /dev/null 2>&1; then
         print_success "TLSv1.2 is supported"
     else
         print_error "TLSv1.2 is not supported"
     fi
 
     print_test "TLSv1.3 is supported"
-    if curl --tlsv1.3 -k -s "$HEALTH_ENDPOINT" > /dev/null 2>&1; then
+    if curl --tlsv1.3 --cacert "$SSL_DIR/cert.pem" -s "$HEALTH_ENDPOINT" > /dev/null 2>&1; then
         print_success "TLSv1.3 is supported"
     else
         print_info "TLSv1.3 may not be supported (system-dependent)"
     fi
 
     print_test "HSTS header is present"
-    HSTS_HEADER=$(curl -k -s -I "$HEALTH_ENDPOINT" | grep -i "Strict-Transport-Security")
+    HSTS_HEADER=$(curl --cacert "$SSL_DIR/cert.pem" -s -I "$HEALTH_ENDPOINT" | grep -i "Strict-Transport-Security")
     if [ -n "$HSTS_HEADER" ]; then
         print_success "HSTS header present: $HSTS_HEADER"
     else
@@ -318,7 +318,7 @@ test_ssl_configuration() {
     fi
 
     print_test "Security headers are present"
-    HEADERS=$(curl -k -s -I "$HEALTH_ENDPOINT")
+    HEADERS=$(curl --cacert "$SSL_DIR/cert.pem" -s -I "$HEALTH_ENDPOINT")
 
     if echo "$HEADERS" | grep -q "X-Frame-Options"; then
         print_success "X-Frame-Options header present"
@@ -340,7 +340,7 @@ test_application_endpoints() {
     print_header "Test 8: Application Endpoints"
 
     print_test "Health endpoint responds"
-    HEALTH_RESPONSE=$(curl -k -s "$HEALTH_ENDPOINT")
+    HEALTH_RESPONSE=$(curl --cacert "$SSL_DIR/cert.pem" -s "$HEALTH_ENDPOINT")
     if echo "$HEALTH_RESPONSE" | grep -q "healthy\|ok"; then
         print_success "Health endpoint returns healthy status"
     else
@@ -348,7 +348,7 @@ test_application_endpoints() {
     fi
 
     print_test "API v1 health endpoint responds"
-    API_RESPONSE=$(curl -k -s "$API_ENDPOINT")
+    API_RESPONSE=$(curl --cacert "$SSL_DIR/cert.pem" -s "$API_ENDPOINT")
     if [ -n "$API_RESPONSE" ]; then
         print_success "API v1 health endpoint responds"
     else
@@ -356,7 +356,7 @@ test_application_endpoints() {
     fi
 
     print_test "Response content type is JSON"
-    CONTENT_TYPE=$(curl -k -s -I "$API_ENDPOINT" | grep -i "Content-Type")
+    CONTENT_TYPE=$(curl --cacert "$SSL_DIR/cert.pem" -s -I "$API_ENDPOINT" | grep -i "Content-Type")
     if echo "$CONTENT_TYPE" | grep -q "application/json"; then
         print_success "Response content type is JSON"
     else
@@ -403,7 +403,7 @@ test_performance() {
     print_header "Test 10: Performance and Rate Limiting"
 
     print_test "Response time is acceptable"
-    RESPONSE_TIME=$(curl -k -s -o /dev/null -w "%{time_total}" "$HEALTH_ENDPOINT")
+    RESPONSE_TIME=$(curl --cacert "$SSL_DIR/cert.pem" -s -o /dev/null -w "%{time_total}" "$HEALTH_ENDPOINT")
     if (( $(echo "$RESPONSE_TIME < 2.0" | bc -l) )); then
         print_success "Response time: ${RESPONSE_TIME}s (< 2s)"
     else
@@ -411,14 +411,14 @@ test_performance() {
     fi
 
     print_test "Gzip compression is enabled"
-    if curl -k -s -I -H "Accept-Encoding: gzip" "$API_ENDPOINT" | grep -q "Content-Encoding: gzip"; then
+    if curl --cacert "$SSL_DIR/cert.pem" -s -I -H "Accept-Encoding: gzip" "$API_ENDPOINT" | grep -q "Content-Encoding: gzip"; then
         print_success "Gzip compression is enabled"
     else
         print_info "Gzip compression may not be enabled (depends on response size)"
     fi
 
     print_test "CORS headers are present"
-    CORS_HEADER=$(curl -k -s -I -H "Origin: https://example.com" "$API_ENDPOINT" | grep -i "Access-Control-Allow")
+    CORS_HEADER=$(curl --cacert "$SSL_DIR/cert.pem" -s -I -H "Origin: https://example.com" "$API_ENDPOINT" | grep -i "Access-Control-Allow")
     if [ -n "$CORS_HEADER" ]; then
         print_success "CORS headers present"
     else

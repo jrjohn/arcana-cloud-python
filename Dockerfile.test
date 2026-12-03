@@ -12,3 +12,6 @@ RUN for f in $(find app -name "*.py" | grep "[A-Z]"); do \
       lower=$(echo "$base" | tr "A-Z" "a-z"); \
       if [ "$base" \!= "$lower" ]; then mv "$f" "$dir/$lower"; fi; \
     done
+RUN groupadd -g 10001 app && useradd -u 10001 -g 10001 -M -d /app -s /usr/sbin/nologin app \
+    && mkdir -p /app/cov && chown -R 10001:10001 /app
+USER 10001
