@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.9](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.8...v1.3.9) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update dependency idna to v3.20 ([#320](https://github.com/jrjohn/arcana-cloud-python/issues/320)) ([0bfba08](https://github.com/jrjohn/arcana-cloud-python/commit/0bfba080ef6eeeb258df5f8c7752be8ac1397962))
+
 ## [1.3.8](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.7...v1.3.8) (2026-12-03)
 
 
