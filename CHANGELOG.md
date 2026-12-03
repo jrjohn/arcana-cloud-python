@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.8](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.7...v1.3.8) (2026-12-03)
+
+
+### Bug Fixes
+
+* **security:** safe-qube 53.8 → 93.8 ([#318](https://github.com/jrjohn/arcana-cloud-python/issues/318)) ([2beb5e5](https://github.com/jrjohn/arcana-cloud-python/commit/2beb5e5ac1ace022448e53eff96c09d84713d5f0))
+
 ## [1.3.7](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.6...v1.3.7) (2026-12-02)
 
 
