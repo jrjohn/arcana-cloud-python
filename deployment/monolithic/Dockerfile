@@ -22,6 +22,9 @@ EXPOSE 5000
 # RUN chmod +x /usr/local/bin/entrypoint.sh
 # ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 
+# Base image already switches to appuser; restate it so this stage never runs as root
+USER appuser
+
 # Start Gunicorn server with appropriate worker configuration
 CMD ["gunicorn", \
      "--bind", "0.0.0.0:5000", \

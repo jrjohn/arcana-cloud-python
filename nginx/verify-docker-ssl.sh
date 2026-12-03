@@ -52,12 +52,12 @@ docker-compose -f docker-compose-nginx-ssl.yml ps
 echo ""
 
 echo -e "${BLUE}→${NC} Testing HTTPS health endpoint..."
-curl -k https://localhost/health
+curl --cacert ./nginx/ssl/cert.pem https://localhost/health
 echo ""
 echo ""
 
 echo -e "${BLUE}→${NC} Testing HTTPS API endpoint..."
-curl -k https://localhost/api/v1/health
+curl --cacert ./nginx/ssl/cert.pem https://localhost/api/v1/health
 echo ""
 echo ""
 
@@ -66,7 +66,7 @@ echo | openssl s_client -connect localhost:443 -servername localhost 2>/dev/null
 echo ""
 
 echo -e "${BLUE}→${NC} Verifying HSTS header..."
-curl -k -I https://localhost/health | grep -i "Strict-Transport-Security"
+curl --cacert ./nginx/ssl/cert.pem -I https://localhost/health | grep -i "Strict-Transport-Security"
 echo ""
 
 echo -e "${BLUE}→${NC} Testing HTTP → HTTPS redirect..."
