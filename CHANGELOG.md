@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.11](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.10...v1.3.11) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** update dependency sqlalchemy to v2.1.10 ([#325](https://github.com/jrjohn/arcana-cloud-python/issues/325)) ([efca997](https://github.com/jrjohn/arcana-cloud-python/commit/efca997b7c96f457581edb16bdb924c47de08a37))
+
 ## [1.3.10](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.9...v1.3.10) (2026-12-04)
 
 
