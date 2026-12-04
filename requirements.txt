@@ -50,4 +50,4 @@ grpcio-tools==1.86.0
 certifi==2026.11.20
 
 # Transitive pin (safe-qube CVE fix, PYSEC-2026-215)
-idna==3.20
+idna==3.21
