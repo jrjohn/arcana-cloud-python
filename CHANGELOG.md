@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.13](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.12...v1.3.13) (2026-12-06)
+
+
+### Bug Fixes
+
+* **deps:** update dependency black to v26.12.0 ([#330](https://github.com/jrjohn/arcana-cloud-python/issues/330)) ([a3ee947](https://github.com/jrjohn/arcana-cloud-python/commit/a3ee947e017da6076142fcb4e4a56531d628c47f))
+* **image:** python 51 → 0 high ([#329](https://github.com/jrjohn/arcana-cloud-python/issues/329)) ([02cb589](https://github.com/jrjohn/arcana-cloud-python/commit/02cb5895d124c7519e4c326888b335ddcde704f1))
+* **image:** 出貨映像改 python:3.15-alpine,高風險弱點 51 → 0 ([02cb589](https://github.com/jrjohn/arcana-cloud-python/commit/02cb5895d124c7519e4c326888b335ddcde704f1))
+
 ## [1.3.12](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.11...v1.3.12) (2026-12-06)
 
 
