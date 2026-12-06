@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.12](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.11...v1.3.12) (2026-12-06)
+
+
+### Bug Fixes
+
+* **image:** 3/230 → 0/51 critical/high ([#327](https://github.com/jrjohn/arcana-cloud-python/issues/327)) ([6e3b2b3](https://github.com/jrjohn/arcana-cloud-python/commit/6e3b2b37a0fdbf0d7f347cac9cd56a79082422df))
+* **image:** 執行映像移除 -dev 套件與 pip,critical 3→0、high 230→51 ([6e3b2b3](https://github.com/jrjohn/arcana-cloud-python/commit/6e3b2b37a0fdbf0d7f347cac9cd56a79082422df))
+
 ## [1.3.11](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.10...v1.3.11) (2026-12-04)
 
 
