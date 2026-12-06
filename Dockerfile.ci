@@ -14,14 +14,24 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 FROM python:3.15-slim
+# No MySQL C library at runtime: the DB driver is PyMySQL (pure Python). The old
+# default-libmysqlclient-dev dragged in linux-libc-dev (kernel headers),
+# libc6-dev, libssl-dev, zlib1g-dev... which carried every critical CVE in the
+# shipped image. `apt-get upgrade` picks up fixed packages when the
+# base tag lags behind Debian security.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install -y --no-install-recommends \
-        default-libmysqlclient-dev \
         netcat-openbsd \
         curl \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY --from=builder /opt/venv /opt/venv
+# pip is build tooling, not needed at runtime; its vendored urllib3/msgpack/
+# setuptools copies were the image's only Python-runtime HIGH findings.
+RUN /opt/venv/bin/python -m pip uninstall -y -q pip \
+    && python -m pip uninstall -y -q pip \
+    && rm -rf /usr/local/lib/python3*/ensurepip
 ENV PATH="/opt/venv/bin:$PATH"
 COPY . .
 # Fix case-sensitivity: macOS imports use lowercase but files are uppercase
