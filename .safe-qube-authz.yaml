@@ -1,0 +1,60 @@
+# Cross-account access checks run by `safe-qube dast` against the CI layered gRPC stack's
+# HTTP controller (Jenkinsfile "Integration: Layered gRPC" -> scripts/dast-scan.sh).
+# Paths/codes from app/controllers/*.py + app/decorators/auth_decorators.py:
+#   GET/PUT /api/v1/users/{id}  -> @token_required; 403 unless self or ADMIN
+#   GET     /api/v1/users       -> @role_required([ADMIN]) -> 403
+#   DELETE  /api/v1/users/{id}  -> @role_required([ADMIN]) -> 403
+#   PUT     /api/v1/users/{id}  body = UserUpdateSchema (no account-state fields; unknown -> 400)
+#   /api/public/users/{id}      -> NO auth at all (public_user_controller.py) — checked below.
+steps:
+  - name: register A
+    request:
+      method: POST
+      path: /api/v1/auth/register
+      json: {username: "sqa{rand}a", email: "sqa{rand}a@test.com", password: "SqPw{rand}aA1", first_name: "Sq", last_name: "A"}
+    capture: {a_token: data.access_token, a_id: data.user.id}
+  - name: register B
+    request:
+      method: POST
+      path: /api/v1/auth/register
+      json: {username: "sqa{rand}b", email: "sqa{rand}b@test.com", password: "SqPw{rand}bB1", first_name: "Sq", last_name: "B"}
+    capture: {b_token: data.access_token, b_id: data.user.id}
+checks:
+  - name: A reads own record
+    control: true
+    request: {method: GET, path: "/api/v1/users/{a_id}", auth: a_token}
+    expect: [200]
+  - name: B cannot read A's record
+    request: {method: GET, path: "/api/v1/users/{a_id}", auth: b_token}
+    expect: [403, 404]
+  - name: anonymous cannot read A's record
+    request: {method: GET, path: "/api/v1/users/{a_id}"}
+    expect: [401, 403]
+  - name: normal user cannot list all users (admin-only)
+    request: {method: GET, path: /api/v1/users, auth: b_token}
+    expect: [403]
+  - name: B cannot update A's record
+    request: {method: PUT, path: "/api/v1/users/{a_id}", auth: b_token, json: {first_name: "pwned"}}
+    expect: [403, 404]
+  - name: B cannot delete A's record (admin-only)
+    request: {method: DELETE, path: "/api/v1/users/{a_id}", auth: b_token}
+    expect: [403, 404]
+  # Mass assignment: UserUpdateSchema has no account-state fields and marshmallow rejects unknown
+  # keys (400). If someone adds is_verified/is_active/role to it, these turn Critical.
+  - name: B updates own first name (self-update works)
+    control: true
+    request: {method: PUT, path: "/api/v1/users/{b_id}", auth: b_token, json: {first_name: "Sq2"}}
+    expect: [200]
+  - name: B cannot mark own account verified (mass assignment)
+    request: {method: PUT, path: "/api/v1/users/{b_id}", auth: b_token, json: {is_verified: true}}
+    expect: [400, 403]
+  - name: B cannot make self admin (mass assignment)
+    request: {method: PUT, path: "/api/v1/users/{b_id}", auth: b_token, json: {role: "admin"}}
+    expect: [400, 403]
+  # The unauthenticated "public" user API exposes every account by id.
+  - name: anonymous cannot read A via public API
+    request: {method: GET, path: "/api/public/users/{a_id}"}
+    expect: [401, 403]
+  - name: anonymous cannot update A via public API
+    request: {method: PUT, path: "/api/public/users/{a_id}", json: {first_name: "pwned"}}
+    expect: [401, 403]

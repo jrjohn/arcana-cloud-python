@@ -74,6 +74,8 @@ def token_required(f: Callable) -> Callable:
 
         return f(*args, **kwargs)
 
+    # Read by app/openapi/spec_builder.py (functools.wraps carries it outward).
+    decorated_function.openapi_requires_auth = True
     return decorated_function
 
 

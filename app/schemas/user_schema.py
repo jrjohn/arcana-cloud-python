@@ -68,6 +68,11 @@ class UserUpdateSchema(Schema):
     avatar_url = fields.Str(validate=validate.Length(max=255))
 
 
+class UserStatusUpdateSchema(Schema):
+    """Body of PUT /api/v1/users/{id}/status (documentation; the view parses it itself)"""
+    status = fields.Str(required=True)
+
+
 class ChangePasswordSchema(Schema):
     """修改Password Schema"""
     old_password = fields.Str(required=True, load_only=True)

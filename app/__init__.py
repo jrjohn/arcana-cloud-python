@@ -81,6 +81,9 @@ def register_blueprints(app: Flask) -> None:
         app.register_blueprint(user_bp, url_prefix='/api/v1/users')
         app.register_blueprint(public_user_bp)  # Public API (no auth)
 
+        from app.controllers.openapi_controller import openapi_bp
+        app.register_blueprint(openapi_bp)  # GET /api-docs/openapi.json (no auth)
+
     # Service layer: Register internal service API endpoints
     if deployment_layer in ['monolithic', 'service']:
         from app.services.routes import user_service_bp, auth_service_bp

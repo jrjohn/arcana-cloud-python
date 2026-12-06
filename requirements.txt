@@ -17,6 +17,7 @@ PyMySQL==1.2.4
 
 # 數據驗證與序列化
 marshmallow==4.4.0
+apispec==6.10.1
 
 # 認證與安全
 authlib==1.9.11

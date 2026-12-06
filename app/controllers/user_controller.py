@@ -10,12 +10,17 @@ ERR_PERMISSION_DENIED = 'PERMISSION_DENIED'
 
 from app.controllers import user_bp
 from app.decorators.auth_decorators import token_required, role_required
-from app.decorators.validation_decorators import validate_schema, validate_pagination
+from app.decorators.validation_decorators import (
+    validate_schema,
+    validate_pagination,
+    document_request_body
+)
 from app.schemas.user_schema import (
     UserSchema,
     UserCreateSchema,
     UserUpdateSchema,
-    ChangePasswordSchema
+    ChangePasswordSchema,
+    UserStatusUpdateSchema
 )
 from app.models.user import UserRole, UserStatus
 from app.utils.response import success_response, error_response, paginated_response
@@ -377,6 +382,7 @@ def verify_user(user_id: int):
 @user_bp.route('/<int:user_id>/status', methods=['PUT'])
 @token_required
 @role_required([UserRole.ADMIN])
+@document_request_body(UserStatusUpdateSchema)
 def update_user_status(user_id: int):
     """
     Update user status (Admin only)

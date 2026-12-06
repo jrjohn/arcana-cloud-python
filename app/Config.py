@@ -58,6 +58,9 @@ class Config:
     # API rate limiting configuration
     RATELIMIT_STORAGE_URL = REDIS_URL
     RATELIMIT_DEFAULT = "100 per hour"
+    # On unless RATELIMIT_ENABLED says otherwise (the CI DAST stack turns it off: ZAP and the
+    # authz checks would otherwise only ever see 429s). TestingConfig forces it off.
+    RATELIMIT_ENABLED = os.getenv('RATELIMIT_ENABLED', 'true').lower() in ('true', '1', 'yes')
 
     # Logging configuration
     LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')

@@ -130,6 +130,22 @@ pipeline {
                         http://arcana-ci-python-grpc-controller:5000 grpc-layered 300
                     docker network disconnect arcana-ci-python-grpc-net ${JENKINS_ID} 2>/dev/null || true
                 '''
+                // DAST — OBSERVE MODE: ZAP API scan (from /api-docs/openapi.json) + cross-account authz
+                // checks (.safe-qube-authz.yaml) against the controller's HTTP face while the stack is
+                // still up (smoke test passed; teardown is in post). scripts/dast-scan.sh always exits 0
+                // and records safe-qube's rc; non-zero only marks this stage UNSTABLE, never the build.
+                withCredentials([usernamePassword(credentialsId: 'github-credentials', usernameVariable: 'SQ_GH_USER', passwordVariable: 'GITHUB_TOKEN')]) {
+                    sh 'bash scripts/dast-scan.sh arcana-ci-python-grpc-net http://arcana-ci-python-grpc-controller:5000 safe-qube-dast-reports'
+                }
+                archiveArtifacts artifacts: 'safe-qube-dast-reports/**', allowEmptyArchive: true
+                script {
+                    def dastRc = fileExists('safe-qube-dast-reports/exit-code') ? readFile('safe-qube-dast-reports/exit-code').trim() : 'missing'
+                    if (dastRc != '0') {
+                        catchError(buildResult: 'SUCCESS', stageResult: 'UNSTABLE') {
+                            error("DAST (observe mode): safe-qube dast exit ${dastRc} — see safe-qube-dast-reports")
+                        }
+                    }
+                }
             }
             post {
                 always {
