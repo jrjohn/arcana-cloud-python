@@ -96,6 +96,9 @@ services:
       USER_SERVICE_URLS: "service:50051"
       AUTH_SERVICE_URLS: "service:50051"
       PORT: "5000"
+      # DAST (scripts/dast-scan.sh) runs against this throwaway stack: with the 50/hour limiter on,
+      # ZAP's scan and the authz setup only ever get 429 and nothing is evaluated.
+      RATELIMIT_ENABLED: "false"
       DATABASE_URL: "${CI_GRPC_DATABASE_URL}"
       REDIS_URL: "redis://redis:6379/0"
       SECRET_KEY: ci-secret-key

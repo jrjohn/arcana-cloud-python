@@ -79,7 +79,23 @@ def validate_schema(schema_class: Type[Schema], location: str = 'json') -> Calla
 
             return f(*args, **kwargs)
 
+        # Read by app/openapi/spec_builder.py (functools.wraps carries it outward).
+        decorated_function.openapi_request_schema = schema_class
+        decorated_function.openapi_request_location = location
         return decorated_function
+
+    return decorator
+
+
+def document_request_body(schema_class: Type[Schema]) -> Callable:
+    """Documentation-only marker: the view parses its own JSON body.
+
+    Lets the OpenAPI document describe the body without changing how the view validates it.
+    """
+    def decorator(f: Callable) -> Callable:
+        f.openapi_request_schema = schema_class
+        f.openapi_request_location = 'json'
+        return f
 
     return decorator
 
