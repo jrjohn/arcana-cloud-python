@@ -39,8 +39,6 @@ def test_served_without_auth_as_openapi3(doc):
     ('/api/v1/users/{user_id}', 'delete'),
     ('/api/v1/users/{user_id}/password', 'put'),
     ('/api/v1/users/{user_id}/status', 'put'),
-    ('/api/public/users', 'get'),
-    ('/api/public/users/{user_id}', 'patch'),
 ])
 def test_lists_main_routes(doc, path, method):
     assert method in doc['paths'][path]

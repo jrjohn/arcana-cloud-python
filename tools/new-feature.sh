@@ -588,12 +588,12 @@ def get_${s}_service():
 EOF
 echo "  ~ app/di_container.py (getter)"
 
-insert_after app/controllers/__init__.py "from app\\.controllers\\.public_user_controller import public_user_bp\\n" \
+insert_after app/controllers/__init__.py "from app\\.controllers import user_controller\\n" \
     "from app.controllers.${s}_controller import ${s}_bp
 "
 perl -0777 -i -pe "s/__all__ = \\[([^\\]]*)\\]/__all__ = [\$1, '${s}_bp']/s or exit 3" app/controllers/__init__.py \
     || { echo "new-feature: __all__ not found in app/controllers/__init__.py" >&2; exit 1; }
-insert_after app/__init__.py "        app\\.register_blueprint\\(public_user_bp\\)[^\\n]*\\n" \
+insert_after app/__init__.py "        app\\.register_blueprint\\(user_bp[^\\n]*\\n" \
     "        from app.controllers import ${s}_bp
         app.register_blueprint(${s}_bp, url_prefix='/api/v1/${URL}')
 "
