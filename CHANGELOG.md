@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.14](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.13...v1.3.14) (2026-12-07)
+
+
+### Bug Fixes
+
+* **security:** 移除無認證的 /api/public/users API ([#333](https://github.com/jrjohn/arcana-cloud-python/issues/333)) ([d5d2c75](https://github.com/jrjohn/arcana-cloud-python/commit/d5d2c7582c0f9accb5867e65f39e0823315d1f4f))
+
 ## [1.3.13](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.12...v1.3.13) (2026-12-06)
 
 
