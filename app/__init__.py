@@ -75,11 +75,10 @@ def register_blueprints(app: Flask) -> None:
 
     # Controller layer: Register external API controllers
     if deployment_layer in ['monolithic', 'controller']:
-        from app.controllers import auth_bp, user_bp, public_user_bp
+        from app.controllers import auth_bp, user_bp
 
         app.register_blueprint(auth_bp, url_prefix='/api/v1/auth')
         app.register_blueprint(user_bp, url_prefix='/api/v1/users')
-        app.register_blueprint(public_user_bp)  # Public API (no auth)
 
         from app.controllers.openapi_controller import openapi_bp
         app.register_blueprint(openapi_bp)  # GET /api-docs/openapi.json (no auth)

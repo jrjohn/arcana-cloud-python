@@ -9,8 +9,6 @@ from app.schemas.user_schema import (
     UserCreateSchema,
     UserUpdateSchema,
     ChangePasswordSchema,
-    PublicUserCreateSchema,
-    PublicUserUpdateSchema,
 )
 
 
@@ -182,53 +180,3 @@ class TestChangePasswordSchema:
         with pytest.raises(ValidationError) as exc:
             schema.load({'old_password': 'OldPass1', 'new_password': 'Ab1'})
         assert 'new_password' in exc.value.messages
-
-
-class TestPublicUserCreateSchema:
-    """Tests for PublicUserCreateSchema"""
-
-    @pytest.fixture
-    def schema(self):
-        return PublicUserCreateSchema()
-
-    def test_valid_public_create(self, schema):
-        data = {'email': 'pub@example.com', 'first_name': 'Alice', 'last_name': 'Smith'}
-        result = schema.load(data)
-        assert result['email'] == 'pub@example.com'
-
-    def test_unknown_fields_excluded(self, schema):
-        data = {
-            'email': 'pub@example.com',
-            'first_name': 'Alice',
-            'last_name': 'Smith',
-            'unknown_field': 'ignored'
-        }
-        result = schema.load(data)
-        assert 'unknown_field' not in result
-
-    def test_missing_required_raises(self, schema):
-        with pytest.raises(ValidationError) as exc:
-            schema.load({'email': 'pub@example.com'})
-        assert 'first_name' in exc.value.messages or 'last_name' in exc.value.messages
-
-
-class TestPublicUserUpdateSchema:
-    """Tests for PublicUserUpdateSchema"""
-
-    @pytest.fixture
-    def schema(self):
-        return PublicUserUpdateSchema()
-
-    def test_valid_update(self, schema):
-        data = {'first_name': 'Bob', 'last_name': 'Jones'}
-        result = schema.load(data)
-        assert result['first_name'] == 'Bob'
-
-    def test_unknown_fields_excluded(self, schema):
-        data = {'first_name': 'Bob', 'extra': 'ignored'}
-        result = schema.load(data)
-        assert 'extra' not in result
-
-    def test_empty_update_allowed(self, schema):
-        result = schema.load({})
-        assert isinstance(result, dict)

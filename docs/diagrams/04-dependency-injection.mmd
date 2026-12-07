@@ -24,7 +24,6 @@ graph TB
     subgraph "Controllers"
         AUTH_CONTROLLER[AuthController]
         USER_CONTROLLER[UserController]
-        PUBLIC_CONTROLLER[PublicUserController]
     end
 
     DI -->|Register & Resolve| I_USER_SERVICE
@@ -42,7 +41,6 @@ graph TB
 
     AUTH_CONTROLLER -->|inject| I_AUTH_SERVICE
     USER_CONTROLLER -->|inject| I_USER_SERVICE
-    PUBLIC_CONTROLLER -->|inject| I_USER_SERVICE
 
     I_USER_SERVICE -->|inject| I_USER_REPO
     I_AUTH_SERVICE -->|inject| I_USER_REPO
@@ -62,5 +60,5 @@ graph TB
     class I_USER_SERVICE,I_AUTH_SERVICE,I_USER_REPO interface
     class HTTP_USER_SERVICE,HTTP_AUTH_SERVICE,HTTP_USER_REPO http
     class GRPC_USER_SERVICE,GRPC_AUTH_SERVICE,GRPC_USER_REPO grpc
-    class AUTH_CONTROLLER,USER_CONTROLLER,PUBLIC_CONTROLLER controller
+    class AUTH_CONTROLLER,USER_CONTROLLER controller
     class DI di

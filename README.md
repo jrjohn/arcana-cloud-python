@@ -606,8 +606,7 @@ arcana-cloud-python/
 │   │
 │   ├── controllers/                  # Controller Layer (HTTP REST API)
 │   │   ├── auth_controller.py        # Authentication endpoints
-│   │   ├── user_controller.py        # User management endpoints
-│   │   └── public_user_controller.py # Public user endpoints
+│   │   └── user_controller.py        # User management endpoints
 │   │
 │   ├── services/                     # Service Layer (Business Logic)
 │   │   ├── interfaces/               # Service interfaces (ABC)

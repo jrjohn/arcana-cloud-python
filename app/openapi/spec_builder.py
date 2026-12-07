@@ -13,7 +13,7 @@ from apispec.ext.marshmallow import MarshmallowPlugin
 from flask import Flask
 
 # Blueprints that make up the public REST surface of the controller layer.
-DOCUMENTED_BLUEPRINTS = ('auth', 'user', 'public_users')
+DOCUMENTED_BLUEPRINTS = ('auth', 'user')
 _PARAM = re.compile(r'<(?:(?P<conv>[a-z]+):)?(?P<name>\w+)>')
 _IGNORED_METHODS = {'HEAD', 'OPTIONS'}
 
