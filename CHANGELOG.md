@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.15](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.14...v1.3.15) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** update python docker tag to v3.15.3 ([#338](https://github.com/jrjohn/arcana-cloud-python/issues/338)) ([6fb129b](https://github.com/jrjohn/arcana-cloud-python/commit/6fb129bd450e0ff213bafcae1165a4e4a650f889))
+
 ## [1.3.14](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.13...v1.3.14) (2026-12-07)
 
 
