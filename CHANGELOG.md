@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.17](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.16...v1.3.17) (2026-12-10)
+
+
+### Bug Fixes
+
+* **deps:** update dependency jrjohn/arcana-arch-qube to v0.7.2 ([#341](https://github.com/jrjohn/arcana-cloud-python/issues/341)) ([3f0d3f0](https://github.com/jrjohn/arcana-cloud-python/commit/3f0d3f05b261ea3bb9d6004ae369a73fcc88564b))
+
 ## [1.3.16](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.15...v1.3.16) (2026-12-10)
 
 
