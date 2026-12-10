@@ -37,12 +37,15 @@ services:
       DEPLOYMENT_LAYER: repository
       COMMUNICATION_PROTOCOL: grpc
       GRPC_PORT: "50052"
+      GRPC_SHARED_SECRET: "${GRPC_SHARED_SECRET:?generated per run by the Jenkinsfile}"
       DATABASE_URL: "${CI_GRPC_DATABASE_URL}"
       REDIS_URL: "redis://redis:6379/0"
       SECRET_KEY: ci-secret-key
       JWT_SECRET_KEY: ci-secret-key-minimum-32-characters
       SERVICE_NAME: arcana-cloud-repository
       SERVICE_PORT: "5002"
+    expose:
+      - "50052"
     depends_on:
       mysql:
         condition: service_healthy
@@ -67,12 +70,15 @@ services:
       DEPLOYMENT_LAYER: service
       COMMUNICATION_PROTOCOL: grpc
       GRPC_PORT: "50051"
+      GRPC_SHARED_SECRET: "${GRPC_SHARED_SECRET:?generated per run by the Jenkinsfile}"
       USER_REPO_URLS: "repository:50052"
       DATABASE_URL: "${CI_GRPC_DATABASE_URL}"
       REDIS_URL: "redis://redis:6379/0"
       SECRET_KEY: ci-secret-key
       JWT_SECRET_KEY: ci-secret-key-minimum-32-characters
       SERVICE_NAME: arcana-cloud-service
+    expose:
+      - "50051"
     depends_on:
       repository:
         condition: service_healthy
@@ -95,6 +101,7 @@ services:
       COMMUNICATION_PROTOCOL: grpc
       USER_SERVICE_URLS: "service:50051"
       AUTH_SERVICE_URLS: "service:50051"
+      GRPC_SHARED_SECRET: "${GRPC_SHARED_SECRET:?generated per run by the Jenkinsfile}"
       PORT: "5000"
       # DAST (scripts/dast-scan.sh) runs against this throwaway stack: with the 50/hour limiter on,
       # ZAP's scan and the authz setup only ever get 429 and nothing is evaluated.

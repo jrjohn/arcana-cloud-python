@@ -16,6 +16,8 @@ echo "========================================"
 # Set environment variables
 export DEPLOYMENT_MODE=microservices
 export COMMUNICATION_PROTOCOL=grpc
+# Inter-layer gRPC shared secret (>= 32 chars). Random per local run unless provided.
+export GRPC_SHARED_SECRET="${GRPC_SHARED_SECRET:-$(openssl rand -hex 32)}"
 export DATABASE_URL="mysql+pymysql://arcana:arcana_pass@localhost:3306/arcana_cloud_test"
 export TEST_DATABASE_URL="mysql+pymysql://arcana:arcana_pass@localhost:3306/arcana_cloud_test"
 

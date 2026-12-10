@@ -6,6 +6,10 @@ import grpc
 from concurrent import futures
 
 from app.grpc_protos import repository_service_pb2, repository_service_pb2_grpc, common_pb2
+from app.grpc_protos.inter_layer_auth import (
+    InterLayerAuthServerInterceptor,
+    load_inter_layer_secret,
+)
 from app.di_container import get_user_repository
 from app.utils.exceptions import NotFoundError, ConflictError, ValidationError
 from app.models.user import UserRole, UserStatus
@@ -322,6 +326,9 @@ def serve(port: int = 50052):
     import os
     from app import create_app
 
+    # Refuse to start without the inter-layer shared secret (no default on purpose)
+    secret = load_inter_layer_secret()
+
     # Initialize Flask app to set up database and DI container
     config_name = os.getenv('FLASK_ENV', 'production')
     app = create_app(config_name)
@@ -329,7 +336,10 @@ def serve(port: int = 50052):
     # Allow port override from environment
     port = int(os.getenv('GRPC_PORT', port))
 
-    server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
+    server = grpc.server(
+        futures.ThreadPoolExecutor(max_workers=10),
+        interceptors=[InterLayerAuthServerInterceptor(secret)],
+    )
     repository_service_pb2_grpc.add_RepositoryServiceServicer_to_server(
         RepositoryServiceServicer(app), server
     )
