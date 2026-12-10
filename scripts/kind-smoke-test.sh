@@ -97,8 +97,10 @@ echo "[k8s] Applying manifest ${MANIFEST} ..."
 rand_hex() { openssl rand -hex 32 2>/dev/null || od -An -tx1 -N32 /dev/urandom | tr -d ' \n'; }
 CI_JWT_SECRET_KEY="$(rand_hex)"
 CI_SECRET_KEY="$(rand_hex)"
+CI_GRPC_SHARED_SECRET="$(rand_hex)"
 sed -e "s|\${CI_JWT_SECRET_KEY}|${CI_JWT_SECRET_KEY}|" \
     -e "s|\${CI_SECRET_KEY}|${CI_SECRET_KEY}|" \
+    -e "s|\${CI_GRPC_SHARED_SECRET}|${CI_GRPC_SHARED_SECRET}|" \
     "${MANIFEST}" | kubectl apply -f -
 
 # ---------------------------------------------------------------------------

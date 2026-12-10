@@ -122,6 +122,8 @@ pipeline {
                     # smoke-test health check timed out). Value matches the mysql service creds
                     # and the (passing) K8s-gRPC variant's DATABASE_URL.
                     export CI_GRPC_DATABASE_URL="mysql+pymysql://arcana:ci_arcana@mysql:3306/arcana_cloud"
+                    # Inter-layer gRPC shared secret: random per run, never committed
+                    export GRPC_SHARED_SECRET="$(openssl rand -hex 32 2>/dev/null || od -An -tx1 -N32 /dev/urandom | tr -d ' \\n')"
                     PYTHON_IMAGE=${IMAGE_TAG}:build-${BUILD_NUMBER} \
                     docker compose -p arcana-ci-python-grpc \
                         -f deployment/layered/docker-compose-ci-grpc.yml \
@@ -156,7 +158,7 @@ pipeline {
                         echo "=== Service logs ===" && docker logs arcana-ci-python-grpc-service 2>&1 | tail -20 || true
                         echo "=== Repository logs ===" && docker logs arcana-ci-python-grpc-repository 2>&1 | tail -20 || true
                         docker network disconnect arcana-ci-python-grpc-net $(hostname) 2>/dev/null || true
-                        CI_GRPC_DATABASE_URL=placeholder PYTHON_IMAGE=placeholder docker compose -p arcana-ci-python-grpc \
+                        CI_GRPC_DATABASE_URL=placeholder PYTHON_IMAGE=placeholder GRPC_SHARED_SECRET=placeholder docker compose -p arcana-ci-python-grpc \
                             -f deployment/layered/docker-compose-ci-grpc.yml \
                             down -v --remove-orphans 2>/dev/null || true
                     '''

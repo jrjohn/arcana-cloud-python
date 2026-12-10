@@ -23,6 +23,7 @@ stringData:
   # Signing keys are generated per run by scripts/kind-smoke-test.sh (openssl rand)
   JWT_SECRET_KEY: "${CI_JWT_SECRET_KEY}"
   SECRET_KEY: "${CI_SECRET_KEY}"
+  GRPC_SHARED_SECRET: "${CI_GRPC_SHARED_SECRET}"
   MYSQL_ROOT_PASSWORD: "ci_root"
 
 ---
@@ -341,6 +342,11 @@ spec:
                 configMapKeyRef:
                   name: arcana-ci-config
                   key: COMMUNICATION_PROTOCOL
+            - name: GRPC_SHARED_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: arcana-ci-secrets
+                  key: GRPC_SHARED_SECRET
             - name: DEPLOYMENT_LAYER
               value: "repository"
             - name: GRPC_PORT
@@ -460,6 +466,11 @@ spec:
                 configMapKeyRef:
                   name: arcana-ci-config
                   key: COMMUNICATION_PROTOCOL
+            - name: GRPC_SHARED_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: arcana-ci-secrets
+                  key: GRPC_SHARED_SECRET
             - name: DEPLOYMENT_LAYER
               value: "service"
             - name: GRPC_PORT
@@ -580,6 +591,11 @@ spec:
                 configMapKeyRef:
                   name: arcana-ci-config
                   key: COMMUNICATION_PROTOCOL
+            - name: GRPC_SHARED_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: arcana-ci-secrets
+                  key: GRPC_SHARED_SECRET
             - name: DEPLOYMENT_LAYER
               value: "controller"
             - name: PORT

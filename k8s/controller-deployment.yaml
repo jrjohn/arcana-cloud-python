@@ -93,6 +93,11 @@ spec:
               value: "controller"
             - name: COMMUNICATION_PROTOCOL
               value: "grpc"
+            - name: GRPC_SHARED_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: arcana-cloud-secrets
+                  key: GRPC_SHARED_SECRET
             - name: SERVICE_NAME
               value: "arcana-cloud-controller"
             - name: SERVICE_PORT

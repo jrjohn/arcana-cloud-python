@@ -214,7 +214,8 @@ class TestCreateRepositoryCommunicationExtended:
         with patch.dict(os.environ, {
             'DEPLOYMENT_MODE': 'microservices',
             'COMMUNICATION_PROTOCOL': 'grpc',
-            'USER_REPO_URLS': 'repo-service:50052'
+            'USER_REPO_URLS': 'repo-service:50052',
+            'GRPC_SHARED_SECRET': 'x' * 32,
         }):
             comm = CommunicationFactory.create_repository_communication()
         assert type(comm).__name__ == 'GRPCRepositoryCommunicationImpl'

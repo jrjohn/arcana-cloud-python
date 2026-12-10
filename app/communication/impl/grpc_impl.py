@@ -17,6 +17,7 @@ from app.grpc_protos import (
     repository_service_pb2, repository_service_pb2_grpc,
     common_pb2
 )
+from app.grpc_protos.inter_layer_auth import authenticated_channel, load_inter_layer_secret
 from app.utils.exceptions import (
     APIException, NotFoundError, ConflictError,
     ValidationError, AuthenticationError, AuthorizationError
@@ -57,6 +58,8 @@ class GRPCServiceCommunicationImpl(ServiceCommunicationInterface):
 
     def _initialize_connections(self):
         """Initialize gRPC channels and stubs"""
+        # Every inter-layer call carries the shared secret; refuse to run without it
+        secret = load_inter_layer_secret()
         for url in self.service_urls:
             # Remove http:// or https:// prefix if present
             grpc_url = url.replace('http://', '').replace('https://', '')
@@ -71,6 +74,7 @@ class GRPCServiceCommunicationImpl(ServiceCommunicationInterface):
                     ('grpc.keepalive_timeout_ms', 5000),
                 ]
             )
+            channel = authenticated_channel(channel, secret)
             self.channels[url] = channel
             self.stubs[url] = user_service_pb2_grpc.UserServiceStub(channel)
 
@@ -325,6 +329,8 @@ class GRPCRepositoryCommunicationImpl(RepositoryCommunicationInterface):
 
     def _initialize_connections(self):
         """Initialize gRPC channels and stubs"""
+        # Every inter-layer call carries the shared secret; refuse to run without it
+        secret = load_inter_layer_secret()
         for url in self.repository_urls:
             grpc_url = url.replace('http://', '').replace('https://', '')
 
@@ -337,6 +343,7 @@ class GRPCRepositoryCommunicationImpl(RepositoryCommunicationInterface):
                     ('grpc.keepalive_timeout_ms', 5000),
                 ]
             )
+            channel = authenticated_channel(channel, secret)
             self.channels[url] = channel
             self.stubs[url] = repository_service_pb2_grpc.RepositoryServiceStub(channel)
 
