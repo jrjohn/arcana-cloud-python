@@ -30,7 +30,8 @@ def create_app(config_name: str = 'development') -> Flask:
     initialize_extensions(app)
 
     # Setup CORS
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    # Allowed origins come from CORS_ORIGINS (comma-separated; default "*")
+    CORS(app, resources={r"/api/*": {"origins": app.config.get('CORS_ORIGINS', ['*'])}})
 
     # Initialize dependency injection container (legacy - for backward compatibility)
     container = Container()
