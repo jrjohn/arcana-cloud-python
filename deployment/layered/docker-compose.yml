@@ -29,6 +29,7 @@ services:
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: controller
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN (see docs/internal-endpoint-security.md)}
       SERVICE_NAME: arcana-cloud-controller
       SERVICE_PORT: 5000
 
@@ -85,8 +86,9 @@ services:
         VERSION: ${VERSION:-1.0.0}
     image: arcanacloud/arcana-cloud-service:${VERSION:-latest}
     restart: unless-stopped
-    ports:
-      - "5001:5001"
+    # Internal layer: reachable only on arcana-network, never published to the host
+    expose:
+      - "5001"
     environment:
       # Flask Configuration
       FLASK_ENV: ${FLASK_ENV:-production}
@@ -94,6 +96,7 @@ services:
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: service
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN (see docs/internal-endpoint-security.md)}
       SERVICE_NAME: arcana-cloud-service
       SERVICE_PORT: 5001
 
@@ -150,8 +153,9 @@ services:
         VERSION: ${VERSION:-1.0.0}
     image: arcanacloud/arcana-cloud-repository:${VERSION:-latest}
     restart: unless-stopped
-    ports:
-      - "5002:5002"
+    # Internal layer: reachable only on arcana-network, never published to the host
+    expose:
+      - "5002"
     environment:
       # Flask Configuration
       FLASK_ENV: ${FLASK_ENV:-production}
@@ -159,6 +163,7 @@ services:
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: repository
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN (see docs/internal-endpoint-security.md)}
       SERVICE_NAME: arcana-cloud-repository
       SERVICE_PORT: 5002
 
@@ -218,6 +223,7 @@ services:
       FLASK_ENV: ${FLASK_ENV:-production}
       SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
       DEPLOYMENT_LAYER: service
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN (see docs/internal-endpoint-security.md)}
       USER_REPO_URLS: http://repository-layer:5002
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/0

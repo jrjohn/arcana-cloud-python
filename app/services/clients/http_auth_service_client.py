@@ -6,6 +6,8 @@ For use in Microservices mode
 import os
 from typing import Dict, Any, Optional
 import requests
+
+from app.decorators.internal_auth_decorators import internal_auth_headers
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -32,6 +34,7 @@ class HTTPAuthServiceClient(AuthService):
 
         # Setup HTTP session with retry
         self.session = requests.Session()
+        self.session.headers.update(internal_auth_headers())
         retry_strategy = Retry(
             total=3,
             backoff_factor=0.3,

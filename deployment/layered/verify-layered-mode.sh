@@ -83,9 +83,11 @@ verify_layered_mode() {
     fi
 
     # Test service layer health endpoint
-    print_test "Testing service layer health endpoint (port 5001)"
-    if curl -sf http://localhost:5001/health > /dev/null 2>&1; then
-        RESPONSE=$(curl -s http://localhost:5001/health)
+    # Service/repository layers are internal-only (not published to the host),
+    # so probe them from inside their own containers.
+    print_test "Testing service layer health endpoint (port 5001, internal)"
+    if docker exec arcana-cloud-python-service-layer-1 curl -sf http://localhost:5001/health > /dev/null 2>&1; then
+        RESPONSE=$(docker exec arcana-cloud-python-service-layer-1 curl -s http://localhost:5001/health)
         print_success "Service health endpoint accessible: $RESPONSE"
     else
         print_error "Service health endpoint not accessible"
@@ -94,9 +96,9 @@ verify_layered_mode() {
     fi
 
     # Test repository layer ready endpoint
-    print_test "Testing repository layer ready endpoint (port 5002)"
-    if curl -sf http://localhost:5002/ready > /dev/null 2>&1; then
-        RESPONSE=$(curl -s http://localhost:5002/ready)
+    print_test "Testing repository layer ready endpoint (port 5002, internal)"
+    if docker exec arcana-cloud-python-repository-layer-1 curl -sf http://localhost:5002/ready > /dev/null 2>&1; then
+        RESPONSE=$(docker exec arcana-cloud-python-repository-layer-1 curl -s http://localhost:5002/ready)
         print_success "Repository ready endpoint accessible: $RESPONSE"
     else
         print_error "Repository ready endpoint not accessible"
@@ -154,8 +156,8 @@ verify_layered_mode() {
     echo ""
     echo "Layer Access Points:"
     echo "  Controller Layer (API Gateway): http://localhost:5003"
-    echo "  Service Layer (Business Logic): http://localhost:5001"
-    echo "  Repository Layer (Data Access): http://localhost:5002"
+    echo "  Service Layer (Business Logic): service-layer:5001 (internal network only)"
+    echo "  Repository Layer (Data Access): repository-layer:5002 (internal network only)"
     echo ""
     echo "Infrastructure:"
     echo "  MySQL Database: localhost:3306"
