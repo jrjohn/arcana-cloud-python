@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.16](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.15...v1.3.16) (2026-12-10)
+
+
+### Bug Fixes
+
+* **security:** 加強內部端點存取控制 ([#344](https://github.com/jrjohn/arcana-cloud-python/issues/344)) ([bff91aa](https://github.com/jrjohn/arcana-cloud-python/commit/bff91aaf158a3bfb9331df35b97aff96f5384fdf))
+* **security:** 強化層間 gRPC 存取控制 ([#345](https://github.com/jrjohn/arcana-cloud-python/issues/345)) ([578b791](https://github.com/jrjohn/arcana-cloud-python/commit/578b79190ef1ca79da9e072c5a817d3efc4619bc))
+
+
+### Documentation
+
+* **readme:** README 只寫做到的事 + readme-claims 對照檔 ([#342](https://github.com/jrjohn/arcana-cloud-python/issues/342)) ([7526991](https://github.com/jrjohn/arcana-cloud-python/commit/752699169162f9d9d0b6b71bc287605c0c090371))
+* **readme:** README 只寫做到的事,加 readme-claims 對照檔 ([7526991](https://github.com/jrjohn/arcana-cloud-python/commit/752699169162f9d9d0b6b71bc287605c0c090371))
+
 ## [1.3.15](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.14...v1.3.15) (2026-12-09)
 
 
