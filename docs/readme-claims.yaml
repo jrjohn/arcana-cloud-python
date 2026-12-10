@@ -1,0 +1,117 @@
+# README claim -> wiring + tests ledger, checked by arch-qube rule `readme-claims` (#23).
+# Format: ~/Documents/projects/arcana-arch-qube docs/readme-claims.md
+version: 1
+claims:
+  - id: clean-architecture
+    readme: "3-Layer Clean Architecture"
+    wired:
+      - symbol: UserServiceImpl
+        from: app/di_container.py
+      - AuthServiceImpl
+      - UserRepositoryImpl
+    tests:
+      - tests/unit/test_services/test_user_service.py
+      - tests/unit/test_services/test_auth_service.py
+      - tests/unit/test_repository/test_oauth_token_repository_impl.py
+  - id: dual-protocol
+    readme: "Dual protocol between layers"
+    wired:
+      - symbol: CommunicationFactory
+        from: app/di_container.py
+      - GRPCServiceCommunicationImpl
+      - HTTPServiceCommunicationImpl
+    tests:
+      - tests/unit/test_communication/test_communication_factory.py
+      - tests/unit/test_communication/test_http_rest.py
+  - id: deployment-mono-layered
+    readme: "Deployment: monolithic and layered (Docker Compose)"
+    wired:
+      - symbol: create_app
+        from: wsgi.py
+      - CommunicationFactory
+    tests:
+      - deployment/layered/docker-compose-ci-grpc.yml
+      - test_returns_layered_service_for_controller_layer
+  - id: kubernetes
+    readme: "Kubernetes layered gRPC"
+    wired:
+      - GRPCServiceCommunicationImpl
+    tests:
+      - deployment/kubernetes/ci/kind-ci-grpc.yaml
+  - id: microservices
+    readme: "Microservices mode"
+    status: experimental
+    tests: []
+  - id: jwt
+    readme: "OAuth2-style JWT auth"
+    wired:
+      - symbol: AuthServiceImpl
+        from: app/di_container.py
+    tests:
+      - tests/unit/test_controllers/test_auth_controller.py
+      - test_login_returns_200
+  - id: token-revocation
+    readme: "Token revocation"
+    wired:
+      - OAuthTokenRepositoryImpl
+      - revoke_all_by_user_id
+    tests:
+      - test_revoke_all_by_user_id
+      - test_revoke_token
+  - id: rbac
+    readme: "Role-based access"
+    wired:
+      - symbol: role_required
+        from: app/controllers/user_controller.py
+      - token_required
+    tests:
+      - tests/unit/test_decorators/test_auth_decorators.py
+      - test_missing_auth_header_returns_401
+  - id: password-hashing
+    readme: "Password hashing"
+    wired:
+      - UserServiceImpl
+    tests:
+      - test_check_password_correct
+      - test_check_password_incorrect
+  - id: input-validation
+    readme: "Input validation"
+    wired:
+      - symbol: validate_schema
+        from: app/controllers/auth_controller.py
+      - RegisterSchema
+    tests:
+      - tests/unit/test_decorators/test_validation_decorators.py
+      - test_missing_required_field_returns_400
+  - id: orm
+    readme: "SQLAlchemy ORM"
+    wired:
+      - OAuthToken
+      - UserRepositoryImpl
+    tests:
+      - tests/unit/test_repositories/test_user_repository.py
+  - id: cors
+    readme: "CORS"
+    wired:
+      - symbol: create_app
+        from: wsgi.py
+    tests:
+      - tests/unit/test_security_wiring.py
+      - test_cors_allows_only_configured_origins
+  - id: rate-limiting
+    readme: "Rate limiting"
+    wired:
+      - symbol: limiter
+        from: app/__init__.py
+    tests:
+      - test_rate_limiter_returns_429_when_enabled
+  - id: health
+    readme: "Health probes"
+    wired:
+      - create_app
+    tests:
+      - test_rate_limiter_returns_429_when_enabled
+  - id: celery
+    readme: "Celery background tasks"
+    status: experimental
+    tests: []

@@ -1,0 +1,52 @@
+"""
+Security wiring through the real application factory (create_app).
+
+These tests exercise the code path production uses: create_app() reads the
+config class, wires Flask-CORS and Flask-Limiter, and registers blueprints.
+"""
+import pytest
+
+import app.config as app_config
+from app import create_app
+from app.extensions import limiter
+
+
+def _make_config(**overrides):
+    return type('WiringTestConfig', (app_config.TestingConfig,), overrides)
+
+
+@pytest.fixture
+def app_with(monkeypatch):
+    def build(**overrides):
+        monkeypatch.setitem(app_config.config_map, 'wiring-test', _make_config(**overrides))
+        return create_app('wiring-test')
+    yield build
+    # limiter is a process-wide singleton: leave it disabled for the rest of the suite
+    limiter._enabled = False
+    if getattr(limiter, '_storage', None):
+        limiter.reset()
+
+
+def test_cors_allows_only_configured_origins(app_with):
+    application = app_with(CORS_ORIGINS=['https://allowed.example'])
+    client = application.test_client()
+
+    allowed = client.options('/api/v1/auth/login', headers={
+        'Origin': 'https://allowed.example', 'Access-Control-Request-Method': 'POST'})
+    denied = client.options('/api/v1/auth/login', headers={
+        'Origin': 'https://evil.example', 'Access-Control-Request-Method': 'POST'})
+
+    assert allowed.headers.get('Access-Control-Allow-Origin') == 'https://allowed.example'
+    assert 'Access-Control-Allow-Origin' not in denied.headers
+
+
+def test_rate_limiter_returns_429_when_enabled(app_with):
+    application = app_with(RATELIMIT_ENABLED=True, RATELIMIT_STORAGE_URI='memory://')
+    client = application.test_client()
+    limiter.reset()
+
+    statuses = [client.post('/api/v1/auth/login', json={}).status_code for _ in range(60)]
+
+    assert 429 in statuses
+    # /health is exempt so probes keep working under load
+    assert client.get('/health').status_code == 200
