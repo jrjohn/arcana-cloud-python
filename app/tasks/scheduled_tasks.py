@@ -23,11 +23,10 @@ def cleanup_expired_tokens(self):
         app = create_app()
 
         with app.app_context():
-            from app.repositories.impl.oauth_token_repository_impl import OAuthTokenRepositoryImpl
-            from app.extensions import db
+            from app.di_container import get_oauth_token_repository
 
-            token_repo = OAuthTokenRepositoryImpl(db.session)
-            deleted_count = token_repo.deleteExpired()
+            token_repo = get_oauth_token_repository()
+            deleted_count = token_repo.delete_expired()
 
             logger.info(f"Cleanup completed: {deleted_count} expired tokens deleted")
 
@@ -87,10 +86,9 @@ def generate_statistics(self):
         app = create_app()
 
         with app.app_context():
-            from app.repositories.impl.user_repository_impl import UserRepositoryImpl
-            from app.extensions import db
+            from app.di_container import get_user_repository
 
-            user_repo = UserRepositoryImpl(db.session)
+            user_repo = get_user_repository()
             # Count users
             total_users = user_repo.count()
 
