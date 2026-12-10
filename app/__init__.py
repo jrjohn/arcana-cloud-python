@@ -84,25 +84,41 @@ def register_blueprints(app: Flask) -> None:
         from app.controllers.openapi_controller import openapi_bp
         app.register_blueprint(openapi_bp)  # GET /api-docs/openapi.json (no auth)
 
-    # Service layer: Register internal service API endpoints
-    if deployment_layer in ['monolithic', 'service']:
+    # Internal layer endpoints exist only for layered HTTP deployments.  Monolithic
+    # mode calls services in-process and must not expose them; gRPC mode serves the
+    # layers over gRPC, so the Flask routes would never be reached there either.
+    if os.getenv('COMMUNICATION_PROTOCOL', 'http').lower() == 'grpc':
+        return
+
+    if deployment_layer == 'service':
         from app.services.routes import user_service_bp, auth_service_bp
+        _register_internal_blueprints(app, [user_service_bp, auth_service_bp])
 
-        app.register_blueprint(user_service_bp)  # Internal API at /internal/users
-        app.register_blueprint(auth_service_bp)  # Internal API at /internal/auth
-
-        # Exempt internal service blueprints from rate limiting
-        limiter.exempt(user_service_bp)
-        limiter.exempt(auth_service_bp)
-
-    # Repository layer: Register repository HTTP endpoints for microservices mode
     if deployment_layer == 'repository':
         from app.repositories.routes import user_repository_bp
+        _register_internal_blueprints(app, [user_repository_bp])
 
-        app.register_blueprint(user_repository_bp)  # Repository API at /repository/users
 
-        # Exempt repository blueprint from rate limiting
-        limiter.exempt(user_repository_bp)
+def _register_internal_blueprints(app: Flask, blueprints) -> None:
+    """Register layer-to-layer endpoints behind the shared internal secret.
+
+    Fails fast (no default secret) when INTERNAL_API_TOKEN is missing.  The endpoints
+    are not exempt from rate limiting; only requests that already carry the valid
+    secret skip the limiter.
+    """
+    from app.decorators.internal_auth_decorators import (
+        is_authenticated_internal_request,
+        protect_internal_blueprints,
+        require_internal_token,
+    )
+
+    token = require_internal_token()
+    for blueprint in blueprints:
+        app.register_blueprint(blueprint)
+    protect_internal_blueprints(app, blueprints, token)
+
+    if is_authenticated_internal_request not in limiter._request_filters:
+        limiter.request_filter(is_authenticated_internal_request)
 
 
 def register_error_handlers(app: Flask) -> None:

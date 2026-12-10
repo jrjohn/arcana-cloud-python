@@ -6,6 +6,8 @@ import os
 import logging
 from typing import Optional, Dict, Any
 import requests
+
+from app.decorators.internal_auth_decorators import internal_auth_headers
 from requests.adapters import HTTPAdapter
 from requests.packages.urllib3.util.retry import Retry
 
@@ -59,6 +61,7 @@ class ServiceClient:
 
         # Configure HTTP session (connection pool + retry)
         self.session = requests.Session()
+        self.session.headers.update(internal_auth_headers())
 
         # Configure retry strategy
         retry_strategy = Retry(

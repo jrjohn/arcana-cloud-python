@@ -5,6 +5,8 @@ For layered and microservices modes using HTTP/REST protocol
 import os
 from typing import Dict, Any
 import requests
+
+from app.decorators.internal_auth_decorators import internal_auth_headers
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -49,6 +51,7 @@ class HTTPServiceCommunicationImpl(ServiceCommunicationInterface):
 
         # Setup HTTP session with retry
         self.session = requests.Session()
+        self.session.headers.update(internal_auth_headers())
         retry_strategy = Retry(
             total=3,
             backoff_factor=0.3,
@@ -221,6 +224,7 @@ class HTTPRepositoryCommunicationImpl(RepositoryCommunicationInterface):
 
         # Setup HTTP session
         self.session = requests.Session()
+        self.session.headers.update(internal_auth_headers())
         retry_strategy = Retry(total=3, backoff_factor=0.3)
         adapter = HTTPAdapter(max_retries=retry_strategy)
         self.session.mount("http://", adapter)
