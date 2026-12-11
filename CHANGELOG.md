@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.18](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.17...v1.3.18) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** update dependency idna to v3.22 ([#350](https://github.com/jrjohn/arcana-cloud-python/issues/350)) ([bb5cebf](https://github.com/jrjohn/arcana-cloud-python/commit/bb5cebfac63d6fa0b9c8fefe1cd9dd91bdc623c8))
+* **deps:** update dependency ruff to v0.17.7 ([#349](https://github.com/jrjohn/arcana-cloud-python/issues/349)) ([292b407](https://github.com/jrjohn/arcana-cloud-python/commit/292b407978d529ea581ff678ded7772b38ff706b))
+
 ## [1.3.17](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.16...v1.3.17) (2026-12-10)
 
 
