@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.19](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.18...v1.3.19) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps:** update dependency pytest-xdist to v3.9.0 ([#352](https://github.com/jrjohn/arcana-cloud-python/issues/352)) ([e1c3315](https://github.com/jrjohn/arcana-cloud-python/commit/e1c331536548f4dc98fb37da685fee715081b8f4))
+
 ## [1.3.18](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.17...v1.3.18) (2026-12-11)
 
 
