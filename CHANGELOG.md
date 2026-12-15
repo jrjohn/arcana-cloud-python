@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.22](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.21...v1.3.22) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency jrjohn/arcana-arch-qube to v0.7.3 ([#358](https://github.com/jrjohn/arcana-cloud-python/issues/358)) ([388350d](https://github.com/jrjohn/arcana-cloud-python/commit/388350d1c6d8f8231c783c27be8b27c60cd9d8f7))
+* **deps:** update dependency redis to v8.2.1 ([#359](https://github.com/jrjohn/arcana-cloud-python/issues/359)) ([0f5c91e](https://github.com/jrjohn/arcana-cloud-python/commit/0f5c91e71a2804464e0fa121d1a74005daac7a4c))
+
 ## [1.3.21](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.20...v1.3.21) (2026-12-15)
 
 
