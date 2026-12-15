@@ -25,7 +25,7 @@ PyJWT==2.15.1
 cryptography==51.0.1
 
 # Redis 與快取
-redis==8.2.0
+redis==8.2.1
 
 # Celery 任務佇列（含分散式支援）
 celery==5.7.0
