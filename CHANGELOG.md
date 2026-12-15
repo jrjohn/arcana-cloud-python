@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.21](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.20...v1.3.21) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency grpcio-tools to v1.86.1 ([#355](https://github.com/jrjohn/arcana-cloud-python/issues/355)) ([1e57b6d](https://github.com/jrjohn/arcana-cloud-python/commit/1e57b6df9c16ff5a684196c4a02b5fb2933ef298))
+
 ## [1.3.20](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.19...v1.3.20) (2026-12-15)
 
 
