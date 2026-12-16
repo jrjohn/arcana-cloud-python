@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.23](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.22...v1.3.23) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tqdm to v4.70.2 ([#361](https://github.com/jrjohn/arcana-cloud-python/issues/361)) ([0c31cfc](https://github.com/jrjohn/arcana-cloud-python/commit/0c31cfceabb1634fe74037fae4e0490bec645f73))
+
 ## [1.3.22](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.21...v1.3.22) (2026-12-15)
 
 
