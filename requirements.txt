@@ -20,7 +20,7 @@ marshmallow==4.4.0
 apispec==6.10.1
 
 # 認證與安全
-authlib==1.9.11
+authlib==1.9.12
 PyJWT==2.15.1
 cryptography==51.0.1
 
