@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.24](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.23...v1.3.24) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency authlib to v1.9.12 ([#363](https://github.com/jrjohn/arcana-cloud-python/issues/363)) ([810a5cf](https://github.com/jrjohn/arcana-cloud-python/commit/810a5cfe7e22b1d301aacfbb887aa5a45b2203e3))
+* **deps:** update dependency mypy to v2.5.0 ([#364](https://github.com/jrjohn/arcana-cloud-python/issues/364)) ([b3b7510](https://github.com/jrjohn/arcana-cloud-python/commit/b3b7510d718d3bd55e12bf940143747174ede3c5))
+
 ## [1.3.23](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.22...v1.3.23) (2026-12-15)
 
 
