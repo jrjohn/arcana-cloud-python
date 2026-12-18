@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.25](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.24...v1.3.25) (2026-12-17)
+
+
+### Bug Fixes
+
+* **deps:** update dependency faker to v40.83.0 ([#367](https://github.com/jrjohn/arcana-cloud-python/issues/367)) ([d6eabee](https://github.com/jrjohn/arcana-cloud-python/commit/d6eabee07538ddc97d00ba9c7347aab7431b44e9))
+
 ## [1.3.24](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.23...v1.3.24) (2026-12-17)
 
 
