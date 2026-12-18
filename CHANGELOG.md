@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.26](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.25...v1.3.26) (2026-12-18)
+
+
+### Bug Fixes
+
+* **deps:** update dependency ruff to v0.17.8 ([#366](https://github.com/jrjohn/arcana-cloud-python/issues/366)) ([69ee860](https://github.com/jrjohn/arcana-cloud-python/commit/69ee8604c0e004d6e2ab5ad108f649de6f05eb0b))
+
 ## [1.3.25](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.24...v1.3.25) (2026-12-17)
 
 
