@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.28](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.27...v1.3.28) (2026-12-22)
+
+
+### Bug Fixes
+
+* **deps:** update dependency authlib to v1.10.0 ([#374](https://github.com/jrjohn/arcana-cloud-python/issues/374)) ([86b8195](https://github.com/jrjohn/arcana-cloud-python/commit/86b81958535cdafe9f7b1224dd04dde576f52ee2))
+* **deps:** update dependency jrjohn/arcana-arch-qube to v0.7.7 ([#373](https://github.com/jrjohn/arcana-cloud-python/issues/373)) ([c36b0ca](https://github.com/jrjohn/arcana-cloud-python/commit/c36b0ca2bccc6a3216286a09f9793eab719a64f6))
+
 ## [1.3.27](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.26...v1.3.27) (2026-12-21)
 
 
