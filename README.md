@@ -3,7 +3,7 @@
 
 [![Python](.github/badges/python-3-15-blue-svg-b08be6b1.svg)](https://www.python.org/downloads/)
 [![Flask](.github/badges/flask-3-1-3-green-svg-4fe465e2.svg)](https://flask.palletsprojects.com/)
-[![gRPC](.github/badges/grpc-1-86-0-00add8-svg-96d86196.svg)](https://grpc.io/)
+[![gRPC](.github/badges/grpc-1-86-1-00add8-svg-e4d35fcd.svg)](https://grpc.io/)
 ![License](.github/badges/license-mit-blue-svg-cd905e0a.svg)
 
 <!-- agent-managed badges START -->
