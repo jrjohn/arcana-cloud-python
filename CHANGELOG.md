@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.29](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.28...v1.3.29) (2026-12-22)
+
+
+### Documentation
+
+* **readme:** sync gRPC version badge with requirements.txt (1.86.0 -&gt; 1.86.1) ([#376](https://github.com/jrjohn/arcana-cloud-python/issues/376)) ([cc03366](https://github.com/jrjohn/arcana-cloud-python/commit/cc03366c578f82d802498e199bab162b874027de))
+* **readme:** sync version badges with config [skip ci] ([cc03366](https://github.com/jrjohn/arcana-cloud-python/commit/cc03366c578f82d802498e199bab162b874027de))
+
 ## [1.3.28](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.27...v1.3.28) (2026-12-22)
 
 
