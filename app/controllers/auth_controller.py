@@ -54,7 +54,7 @@ def login():
 @handle_api_errors('Logout failed', 'LOGOUT_FAILED')
 def logout():
     """User logout"""
-    token = request.headers['Authorization'].split(' ')[1]
+    token = request.headers.get('Authorization', '').split(' ')[-1]
     get_auth_service().logout(token)
     return success_response(message='Logout successful')
 
