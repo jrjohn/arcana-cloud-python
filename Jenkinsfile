@@ -212,7 +212,13 @@ pipeline {
                         GATE=$(curl -s -u "$TOKEN:" "$SONAR_HOST_URL/api/qualitygates/project_status?analysisId=$ANALYSIS_ID")
                         GST=$(echo "$GATE" | grep -o '"status":"[A-Z]*"' | head -1 | cut -d'"' -f4)
                         echo "Quality gate: ${GST:-UNKNOWN}"
-                        if [ "$GST" != "OK" ]; then echo "$GATE"; exit 1; fi
+                        if [ "$GST" != "OK" ]; then
+                            echo "$GATE"
+                            # Name the findings, so the log alone is enough to fix them.
+                            curl -s -u "$TOKEN:" "$SONAR_HOST_URL/api/issues/search?componentKeys=python-app&resolved=false&inNewCodePeriod=true&ps=20" \\
+                                | grep -oE '"(rule|component|line|message)":("[^"]*"|[0-9]+)' || true
+                            exit 1
+                        fi
                     '''
                 }
             }
