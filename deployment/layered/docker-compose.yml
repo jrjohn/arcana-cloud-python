@@ -25,7 +25,8 @@ services:
     environment:
       # Flask Configuration
       FLASK_ENV: ${FLASK_ENV:-production}
-      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: controller
@@ -39,9 +40,6 @@ services:
 
       # Redis Configuration (for session/cache)
       REDIS_URL: redis://redis:6379/0
-
-      # JWT Configuration
-      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-jwt-secret-key}
 
       # Logging
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
@@ -92,7 +90,8 @@ services:
     environment:
       # Flask Configuration
       FLASK_ENV: ${FLASK_ENV:-production}
-      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: service
@@ -159,7 +158,8 @@ services:
     environment:
       # Flask Configuration
       FLASK_ENV: ${FLASK_ENV:-production}
-      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: repository
@@ -221,7 +221,8 @@ services:
     command: celery -A app.tasks.CeleryWorker:celery_app worker --loglevel=info --concurrency=4
     environment:
       FLASK_ENV: ${FLASK_ENV:-production}
-      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
       DEPLOYMENT_LAYER: service
       INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?set INTERNAL_API_TOKEN (see docs/internal-endpoint-security.md)}
       USER_REPO_URLS: http://repository-layer:5002

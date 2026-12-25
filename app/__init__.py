@@ -8,6 +8,7 @@ from flask_cors import CORS
 from app.config import get_config
 from app.extensions import db, migrate, ma, limiter
 from app.container import Container
+from app.utils.signing_secrets import apply_signing_secrets
 
 
 def create_app(config_name: str = 'development') -> Flask:
@@ -25,6 +26,7 @@ def create_app(config_name: str = 'development') -> Flask:
     # Load configuration
     config = get_config(config_name)
     app.config.from_object(config)
+    apply_signing_secrets(app.config)
 
     # Initialize extensions
     initialize_extensions(app)

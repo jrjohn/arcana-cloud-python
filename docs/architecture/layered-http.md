@@ -238,6 +238,7 @@ USER_REPO_URLS=http://repository-layer:5002
 ```bash
 # Start monolithic mode
 export DEPLOYMENT_LAYER=monolithic
+export FLASK_ENV=development
 python wsgi.py
 
 # Test API

@@ -2,8 +2,13 @@
 Pytest Configuration and Fixtures
 pytest configuration and test fixtures
 """
-import pytest
 import os
+
+# Test-only values; set before the import below, which reads the environment
+os.environ.setdefault('SECRET_KEY', 'unit-test-flask-value-0123456789abc')
+os.environ.setdefault('JWT_SECRET_KEY', 'unit-test-signing-value-0123456789')
+
+import pytest
 from flask import Flask
 from app import create_app
 from app.extensions import db as _db
@@ -286,7 +291,7 @@ def admin_user(app, db, client) -> User:
 
 
 @pytest.fixture(scope='function')
-def sample_token(db, sample_user, client) -> OAuthToken:
+def sample_token(app, db, sample_user, client) -> OAuthToken:
     """Create sample token"""
     import logging
     deployment_mode = os.getenv('DEPLOYMENT_MODE', 'monolithic')
@@ -325,7 +330,7 @@ def sample_token(db, sample_user, client) -> OAuthToken:
 
     user_repo = UserRepositoryImpl(db.session)
     token_repo = OAuthTokenRepositoryImpl(db.session)
-    auth_service = AuthServiceImpl(user_repo, token_repo)
+    auth_service = AuthServiceImpl(user_repo, token_repo, app.config['JWT_SECRET_KEY'])
 
     result = auth_service.login(
         username_or_email='testuser',
@@ -356,7 +361,7 @@ def auth_headers(sample_token) -> dict:
 
 
 @pytest.fixture(scope='function')
-def admin_auth_headers(db, admin_user, client) -> dict:
+def admin_auth_headers(app, db, admin_user, client) -> dict:
     """Create admin authentication headers"""
     import logging
     deployment_mode = os.getenv('DEPLOYMENT_MODE', 'monolithic')
@@ -393,7 +398,7 @@ def admin_auth_headers(db, admin_user, client) -> dict:
 
     user_repo = UserRepositoryImpl(db.session)
     token_repo = OAuthTokenRepositoryImpl(db.session)
-    auth_service = AuthServiceImpl(user_repo, token_repo)
+    auth_service = AuthServiceImpl(user_repo, token_repo, app.config['JWT_SECRET_KEY'])
 
     result = auth_service.login(
         username_or_email='admin',

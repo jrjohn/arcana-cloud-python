@@ -347,8 +347,8 @@ environments:
 ```bash
 # Create secrets from file
 kubectl create secret generic arcana-cloud-secrets \
-  --from-literal=SECRET_KEY=your-secret-key \
-  --from-literal=JWT_SECRET_KEY=your-jwt-key \
+  --from-literal=SECRET_KEY="$(openssl rand -hex 32)" \
+  --from-literal=JWT_SECRET_KEY="$(openssl rand -hex 32)" \
   --from-literal=DB_PASSWORD=your-db-password \
   -n arcana-cloud
 

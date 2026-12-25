@@ -28,7 +28,8 @@ services:
     environment:
       # Flask Configuration
       FLASK_ENV: ${FLASK_ENV:-production}
-      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: microservice
@@ -44,9 +45,6 @@ services:
 
       # Redis Configuration
       REDIS_URL: redis://redis:6379/0
-
-      # JWT Configuration
-      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-jwt-secret-key}
 
       # Logging
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
@@ -97,7 +95,8 @@ services:
     environment:
       # Flask Configuration
       FLASK_ENV: ${FLASK_ENV:-production}
-      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
 
       # Deployment Configuration
       DEPLOYMENT_LAYER: microservice
@@ -191,7 +190,8 @@ services:
     command: celery -A app.tasks.CeleryWorker:celery worker --loglevel=info --concurrency=4
     environment:
       FLASK_ENV: ${FLASK_ENV:-production}
-      SECRET_KEY: ${SECRET_KEY:-change-this-in-production}
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
       DATABASE_URL: mysql+pymysql://${DB_USER:-arcana}:${DB_PASSWORD:-arcana_pass}@mysql:3306/${DB_NAME:-arcana_cloud}
       REDIS_URL: redis://redis:6379/0
       CELERY_BROKER_URL: redis://redis:6379/0

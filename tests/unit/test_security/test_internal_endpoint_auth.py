@@ -107,3 +107,8 @@ def test_client_headers_carry_secret(monkeypatch):
     assert internal_auth_headers() == {INTERNAL_TOKEN_HEADER: VALID_TOKEN}
     monkeypatch.delenv('INTERNAL_API_TOKEN')
     assert internal_auth_headers() == {}
+
+
+def test_example_internal_token_is_refused(monkeypatch):
+    with pytest.raises(InternalAuthConfigError, match='example value'):
+        _make_app(monkeypatch, 'service', token='<replace-with-random-secret-min-32-chars>')

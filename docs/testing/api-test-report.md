@@ -748,7 +748,7 @@ Future work to implement gRPC protocol buffer definitions and client/server comm
 | DEPLOYMENT_LAYER | monolithic | wsgi.py default |
 | DATABASE_URL | sqlite:///arcana_dev.db | Config.py default |
 | FLASK_ENV | development | Runtime |
-| SECRET_KEY | dev-secret-key-change-in-production | Config.py default |
+| SECRET_KEY | (default at the time of this report; removed since) | Config.py |
 
 ### Database Configuration
 

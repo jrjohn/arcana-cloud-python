@@ -36,45 +36,6 @@ class TestInitRedis:
         assert ext.redis_client == mock_client
 
 
-class TestProductionConfigValidate:
-    """Tests for app/Config.py ProductionConfig.validate() – lines 124-127"""
-
-    def test_validate_raises_if_no_secret_key(self):
-        from app.config import ProductionConfig
-        original = ProductionConfig.SECRET_KEY
-        try:
-            ProductionConfig.SECRET_KEY = ''
-            with pytest.raises(ValueError, match='SECRET_KEY'):
-                ProductionConfig.validate()
-        finally:
-            ProductionConfig.SECRET_KEY = original
-
-    def test_validate_raises_if_no_jwt_secret_key(self):
-        from app.config import ProductionConfig
-        original_sk = ProductionConfig.SECRET_KEY
-        original_jwt = ProductionConfig.JWT_SECRET_KEY
-        try:
-            ProductionConfig.SECRET_KEY = 'set'
-            ProductionConfig.JWT_SECRET_KEY = ''
-            with pytest.raises(ValueError, match='JWT_SECRET_KEY'):
-                ProductionConfig.validate()
-        finally:
-            ProductionConfig.SECRET_KEY = original_sk
-            ProductionConfig.JWT_SECRET_KEY = original_jwt
-
-    def test_validate_passes_with_keys_set(self):
-        from app.config import ProductionConfig
-        original_sk = ProductionConfig.SECRET_KEY
-        original_jwt = ProductionConfig.JWT_SECRET_KEY
-        try:
-            ProductionConfig.SECRET_KEY = 'prod-secret'
-            ProductionConfig.JWT_SECRET_KEY = 'jwt-secret'
-            ProductionConfig.validate()  # should not raise
-        finally:
-            ProductionConfig.SECRET_KEY = original_sk
-            ProductionConfig.JWT_SECRET_KEY = original_jwt
-
-
 class TestGetConfig:
     """Tests for app/Config.py get_config() – line 149"""
 

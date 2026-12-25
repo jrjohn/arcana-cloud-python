@@ -81,6 +81,7 @@ cd arcana-cloud-python
 python3.15 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 cp .env.example .env            # edit database / Redis settings
+export FLASK_ENV=development    # without it, SECRET_KEY and JWT_SECRET_KEY are required
 python scripts/init_db.py
 export DEPLOYMENT_MODE=monolithic
 python wsgi.py
@@ -90,6 +91,9 @@ curl http://localhost:5000/health   # {"status": "healthy"}
 ### Docker
 
 ```bash
+# The compose files have no default signing secrets
+export SECRET_KEY=$(openssl rand -hex 32) JWT_SECRET_KEY=$(openssl rand -hex 32)
+
 # Monolithic (single app container)
 docker compose -f deployment/monolithic/docker-compose.yml up -d
 
@@ -105,12 +109,18 @@ DEPLOYMENT_LAYER=controller         # controller | service | repository (layered
 COMMUNICATION_PROTOCOL=grpc         # grpc (default) | http
 DATABASE_URL=mysql+pymysql://user:pass@localhost:3306/arcana_cloud
 REDIS_URL=redis://localhost:6379/0
-JWT_SECRET_KEY=your-jwt-secret
+SECRET_KEY=                         # required, >= 32 characters: openssl rand -hex 32
+JWT_SECRET_KEY=                     # signs the tokens, same rule
 CORS_ORIGINS=https://app.example.com,https://admin.example.com
 RATELIMIT_ENABLED=true
 SERVICE_URL=localhost:50051         # layered: service layer
 REPOSITORY_URL=localhost:50052      # layered: repository layer
 ```
+
+`SECRET_KEY` and `JWT_SECRET_KEY` have no default: the application does not start when one is
+missing, shorter than 32 characters or an example value. Only with `FLASK_ENV=development` or
+`testing` may they stay unset; each process then uses a random value, logs a warning, and
+sessions end at restart. Set them explicitly when you run several processes (layers, workers).
 
 Layered mode is meant for a private network: the service and repository layers' internal
 endpoints do not authenticate the caller, so do not publish their ports to the internet.

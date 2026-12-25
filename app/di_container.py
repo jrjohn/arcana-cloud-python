@@ -113,7 +113,7 @@ def get_container() -> DIContainer:
     return _container
 
 
-def initialize_dependencies(_app: Flask):
+def initialize_dependencies(app: Flask):
     """
     Initialize application dependencies
 
@@ -182,6 +182,7 @@ def initialize_dependencies(_app: Flask):
         return AuthServiceImpl(
             container.get('user_repository'),
             container.get('oauth_token_repository'),
+            secret_key=app.config['JWT_SECRET_KEY'],
         )
 
     container.register_singleton('user_service', create_user_service)
