@@ -39,7 +39,8 @@ tells the next agent the rules exist. `new-feature.sh` needs `grpcio-tools`
 | DAO | new features: `app/dao/<x>_dao.py` + `app/dao/impl/<x>_dao_impl.py`. User/OAuthToken: `app/repositories/<x>_repository.py` + `app/repositories/impl/` (historic name; registered as `user_dao` / `oauth_token_dao`) | the only code that uses the SQLAlchemy session | models, utils |
 | Model | `app/models/<x>.py` | SQLAlchemy entities and enums | `app.extensions` |
 | Schemas (DTOs) | `app/schemas/<x>_schema.py` | marshmallow request/response schemas | nothing in `app/` |
-| Cross-cutting | `app/decorators/` (auth, validation), `app/utils/` (exceptions, responses), `app/tasks/` (Celery), `app/Config.py`, `app/Extensions.py` | shared infrastructure | models, utils |
+| Mappers | `app/mappers/<x>_mapper.py` | request values → domain values, domain objects → response values | models, utils |
+| Cross-cutting | `app/decorators/` (auth, ownership, validation, `handle_api_errors`), `app/utils/` (exceptions, responses), `app/tasks/` (Celery), `app/Config.py`, `app/Extensions.py` | shared infrastructure | models, utils |
 
 Direction is one way: controller → service → repository → DAO → model. A lower layer never
 imports a higher one. `app/dao/user_dao.py` and `app/dao/oauth_token_dao.py` are not used by

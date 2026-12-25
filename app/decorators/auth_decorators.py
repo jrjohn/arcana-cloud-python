@@ -125,6 +125,39 @@ def role_required(allowed_roles: List[UserRole]) -> Callable:
     return decorator
 
 
+def owner_required(allow_admin: bool = False) -> Callable:
+    """
+    Ownership validation decorator
+    The `user_id` in the URL must be the current user
+
+    Args:
+        allow_admin: Also let an admin through
+
+    Usage:
+        @user_bp.route('/<int:user_id>', methods=['GET'])
+        @token_required
+        @owner_required(allow_admin=True)
+        def get_user(user_id: int):
+            ...
+    """
+    def decorator(f: Callable) -> Callable:
+        @wraps(f)
+        def decorated_function(user_id: int, *args, **kwargs):
+            user: User = g.current_user
+            is_admin = allow_admin and user.role == UserRole.ADMIN
+            if user.id != user_id and not is_admin:
+                return error_response(
+                    message='Permission denied',
+                    status_code=403,
+                    error_code='PERMISSION_DENIED'
+                )
+            return f(user_id, *args, **kwargs)
+
+        return decorated_function
+
+    return decorator
+
+
 def permission_required(permissions: List[str]) -> Callable:
     """
     Permission validation decorator
