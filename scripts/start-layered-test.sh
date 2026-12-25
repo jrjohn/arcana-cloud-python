@@ -26,8 +26,9 @@ export PYTHONPATH="$PROJECT_ROOT:$PYTHONPATH"
 # Set common environment - Use MySQL for better multi-process support
 export DATABASE_URL="mysql+pymysql://arcana:arcana_pass@localhost:3306/arcana_cloud_test"
 export TEST_DATABASE_URL="mysql+pymysql://arcana:arcana_pass@localhost:3306/arcana_cloud_test"
-export SECRET_KEY="test-secret-key"
-export JWT_SECRET_KEY="test-jwt-secret"
+# Random per run; all layers must share the same values
+export SECRET_KEY="$(openssl rand -hex 32)"
+export JWT_SECRET_KEY="$(openssl rand -hex 32)"
 export FLASK_ENV="testing"
 
 # Clean and initialize database

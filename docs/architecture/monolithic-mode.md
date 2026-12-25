@@ -256,12 +256,12 @@ DEPLOYMENT_LAYER=monolithic
 FLASK_ENV=development
 DATABASE_URL=mysql+pymysql://arcana:pass@localhost:3306/arcana_cloud
 REDIS_URL=redis://localhost:6379/0
-SECRET_KEY=dev-secret-key
-JWT_SECRET_KEY=dev-jwt-secret
+SECRET_KEY=$(openssl rand -hex 32)
+JWT_SECRET_KEY=$(openssl rand -hex 32)
 EOF
 
 # 2. Load environment and run
-source .env
+set -a; source .env; set +a
 python wsgi.py
 ```
 

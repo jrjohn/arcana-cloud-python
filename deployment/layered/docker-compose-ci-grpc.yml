@@ -40,8 +40,8 @@ services:
       GRPC_SHARED_SECRET: "${GRPC_SHARED_SECRET:?generated per run by the Jenkinsfile}"
       DATABASE_URL: "${CI_GRPC_DATABASE_URL}"
       REDIS_URL: "redis://redis:6379/0"
-      SECRET_KEY: ci-secret-key
-      JWT_SECRET_KEY: ci-secret-key-minimum-32-characters
+      SECRET_KEY: "${CI_SECRET_KEY:?generated per run by the Jenkinsfile}"
+      JWT_SECRET_KEY: "${CI_JWT_SECRET_KEY:?generated per run by the Jenkinsfile}"
       SERVICE_NAME: arcana-cloud-repository
       SERVICE_PORT: "5002"
     expose:
@@ -74,8 +74,8 @@ services:
       USER_REPO_URLS: "repository:50052"
       DATABASE_URL: "${CI_GRPC_DATABASE_URL}"
       REDIS_URL: "redis://redis:6379/0"
-      SECRET_KEY: ci-secret-key
-      JWT_SECRET_KEY: ci-secret-key-minimum-32-characters
+      SECRET_KEY: "${CI_SECRET_KEY:?generated per run by the Jenkinsfile}"
+      JWT_SECRET_KEY: "${CI_JWT_SECRET_KEY:?generated per run by the Jenkinsfile}"
       SERVICE_NAME: arcana-cloud-service
     expose:
       - "50051"
@@ -108,8 +108,8 @@ services:
       RATELIMIT_ENABLED: "false"
       DATABASE_URL: "${CI_GRPC_DATABASE_URL}"
       REDIS_URL: "redis://redis:6379/0"
-      SECRET_KEY: ci-secret-key
-      JWT_SECRET_KEY: ci-secret-key-minimum-32-characters
+      SECRET_KEY: "${CI_SECRET_KEY:?generated per run by the Jenkinsfile}"
+      JWT_SECRET_KEY: "${CI_JWT_SECRET_KEY:?generated per run by the Jenkinsfile}"
       SERVICE_NAME: arcana-cloud-controller
     depends_on:
       service:

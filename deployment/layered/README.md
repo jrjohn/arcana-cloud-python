@@ -118,8 +118,9 @@ Create a `.env` file in the deployment directory:
 ```bash
 # Flask Configuration
 FLASK_ENV=production
-SECRET_KEY=your-secret-key-here
-JWT_SECRET_KEY=your-jwt-secret-here
+# Both required, at least 32 characters: openssl rand -hex 32
+SECRET_KEY=
+JWT_SECRET_KEY=
 
 # Database Configuration
 DB_USER=arcana
@@ -417,6 +418,9 @@ SQLALCHEMY_POOL_RECYCLE: 3600
 Run layers separately:
 
 ```bash
+# In every terminal: the same secrets
+export SECRET_KEY=<output of openssl rand -hex 32> JWT_SECRET_KEY=<another one>
+
 # Terminal 1 - Repository Layer
 DEPLOYMENT_LAYER=repository python wsgi.py
 

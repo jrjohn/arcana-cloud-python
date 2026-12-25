@@ -14,6 +14,7 @@ from typing import Dict, Iterable, Optional
 from flask import Blueprint, current_app, request
 
 from app.utils.response import error_response
+from app.utils.signing_secrets import SigningSecretError, check_secret
 
 INTERNAL_TOKEN_ENV = 'INTERNAL_API_TOKEN'
 INTERNAL_TOKEN_HEADER = 'X-Internal-Token'
@@ -42,7 +43,10 @@ def require_internal_token() -> str:
         raise InternalAuthConfigError(
             f'{INTERNAL_TOKEN_ENV} must be at least {MIN_TOKEN_LENGTH} characters'
         )
-    return token
+    try:
+        return check_secret(INTERNAL_TOKEN_ENV, token)
+    except SigningSecretError as exc:
+        raise InternalAuthConfigError(str(exc)) from exc
 
 
 def _token_matches(expected: Optional[str]) -> bool:

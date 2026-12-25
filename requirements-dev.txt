@@ -13,6 +13,7 @@ mypy==2.5.0
 coverage==7.18.0
 ruff==0.17.8
 bandit==1.9.4
+pyyaml==6.0.3  # tests read the shipped compose files and manifests
 
 # Transitive pins (safe-qube CVE fixes; pulled by safety et al.)
 h11==0.16.0

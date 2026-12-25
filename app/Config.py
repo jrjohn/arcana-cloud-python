@@ -11,7 +11,8 @@ class Config:
     """Base Configuration Class"""
 
     # Flask core configuration
-    SECRET_KEY = os.getenv('SECRET_KEY', 'dev-secret-key-change-in-production')
+    # No default: create_app() checks both secrets (app/utils/signing_secrets.py)
+    SECRET_KEY = os.getenv('SECRET_KEY')
     DEBUG = False
     TESTING = False
 
@@ -26,8 +27,8 @@ class Config:
     # Redis configuration
     REDIS_URL = os.getenv('REDIS_URL', 'redis://localhost:6379/0')
 
-    # JWT configuration
-    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY', SECRET_KEY)
+    # JWT configuration (tokens are signed with SECRET_KEY when JWT_SECRET_KEY is unset)
+    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY')
     JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=1)
     JWT_REFRESH_TOKEN_EXPIRES = timedelta(days=30)
     JWT_ALGORITHM = 'HS256'
@@ -111,23 +112,11 @@ class ProductionConfig(Config):
     DEBUG = False
     TESTING = False
 
-    # Environment variables must be set in production
-    SECRET_KEY = os.getenv('SECRET_KEY') or None
-    JWT_SECRET_KEY = os.getenv('JWT_SECRET_KEY') or SECRET_KEY
-
     # Production environment log level
     LOG_LEVEL = os.getenv('LOG_LEVEL', 'WARNING')
 
     # Rate limiting can be controlled via environment variable
     RATELIMIT_ENABLED = os.getenv('RATELIMIT_ENABLED', 'true').lower() in ('true', '1', 'yes')
-
-    @classmethod
-    def validate(cls):
-        """Validate production configuration"""
-        if not cls.SECRET_KEY:
-            raise ValueError("Production SECRET_KEY must be set")
-        if not cls.JWT_SECRET_KEY:
-            raise ValueError("Production JWT_SECRET_KEY must be set")
 
 
 # Configuration mapping

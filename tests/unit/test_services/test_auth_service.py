@@ -34,7 +34,10 @@ class TestAuthService:
     @pytest.fixture
     def auth_service(self, mock_user_repository, mock_token_repository):
         """Create AuthService instance"""
-        return AuthServiceImpl(mock_user_repository, mock_token_repository)
+        return AuthServiceImpl(
+            mock_user_repository, mock_token_repository,
+            secret_key='unit-test-signing-value-0123456789',
+        )
 
     @pytest.fixture
     def sample_user(self):
