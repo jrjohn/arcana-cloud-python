@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.31](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.30...v1.3.31) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** update dependency python-dotenv to v1.2.5 ([#382](https://github.com/jrjohn/arcana-cloud-python/issues/382)) ([42f2a0f](https://github.com/jrjohn/arcana-cloud-python/commit/42f2a0fae76851546429cf511db08148c110e193))
+
 ## [1.3.30](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.29...v1.3.30) (2026-12-25)
 
 
