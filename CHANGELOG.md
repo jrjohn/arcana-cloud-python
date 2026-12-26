@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.30](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.29...v1.3.30) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update dependency pyyaml to v6.0.5 ([#381](https://github.com/jrjohn/arcana-cloud-python/issues/381)) ([3c2724f](https://github.com/jrjohn/arcana-cloud-python/commit/3c2724fa68b8d511a2fc207b88515280a0aa139c))
+* **security:** require signing secrets at start-up ([#379](https://github.com/jrjohn/arcana-cloud-python/issues/379)) ([9b57c32](https://github.com/jrjohn/arcana-cloud-python/commit/9b57c32382615091e0f4d0e27171202fcceb3ac7))
+
 ## [1.3.29](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.28...v1.3.29) (2026-12-22)
 
 
