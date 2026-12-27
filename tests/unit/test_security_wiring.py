@@ -5,6 +5,7 @@ These tests exercise the code path production uses: create_app() reads the
 config class, wires Flask-CORS and Flask-Limiter, and registers blueprints.
 """
 import pytest
+from limits.storage import RedisStorage
 
 import app.config as app_config
 from app import create_app
@@ -21,10 +22,10 @@ def app_with(monkeypatch):
         monkeypatch.setitem(app_config.config_map, 'wiring-test', _make_config(**overrides))
         return create_app('wiring-test')
     yield build
-    # limiter is a process-wide singleton: leave it disabled for the rest of the suite
+    # limiter is a process-wide singleton: leave it in memory and disabled for the rest of the suite
+    build(RATELIMIT_ENABLED=True, RATELIMIT_STORAGE_URI='memory://')
+    limiter.reset()
     limiter._enabled = False
-    if getattr(limiter, '_storage', None):
-        limiter.reset()
 
 
 def test_cors_allows_only_configured_origins(app_with):
@@ -62,3 +63,20 @@ def test_rate_limiter_returns_429_when_enabled(app_with):
     assert 429 in statuses
     # /health is exempt so probes keep working under load
     assert client.get('/health').status_code == 200
+
+
+def test_rate_limits_are_counted_in_redis_by_default(app_with):
+    app_with(RATELIMIT_ENABLED=True)
+
+    assert app_config.Config.RATELIMIT_STORAGE_URI == app_config.Config.REDIS_URL
+    assert isinstance(limiter.storage, RedisStorage)
+
+
+def test_rate_limiter_still_limits_when_redis_is_down(app_with):
+    application = app_with(RATELIMIT_ENABLED=True, RATELIMIT_STORAGE_URI='redis://127.0.0.1:1/0')
+    client = application.test_client()
+
+    statuses = [client.post('/api/v1/auth/login', json={}).status_code for _ in range(60)]
+
+    assert 429 in statuses
+    assert 500 not in statuses

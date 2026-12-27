@@ -67,6 +67,8 @@ claims:
     tests:
       - tests/unit/test_decorators/test_auth_decorators.py
       - test_missing_auth_header_returns_401
+      - tests/unit/test_security/test_route_access.py
+      - tests/integration/test_api/test_user_api.py
   - id: password-hashing
     readme: "Password hashing"
     wired:
@@ -107,6 +109,8 @@ claims:
         from: app/__init__.py
     tests:
       - test_rate_limiter_returns_429_when_enabled
+      - test_rate_limits_are_counted_in_redis_by_default
+      - test_rate_limiter_still_limits_when_redis_is_down
   - id: health
     readme: "Health probes"
     wired:

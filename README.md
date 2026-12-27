@@ -55,7 +55,7 @@ measurement behind them in this repo; they were removed on 2026-12-10.
 - **Input validation** — Marshmallow schemas via `@validate_schema`
 - **SQLAlchemy ORM** data access (parameterised queries)
 - **CORS** — origins from `CORS_ORIGINS` (comma-separated, default `*`), applied to `/api/*`, never with credentials; the nginx proxy adds no CORS headers of its own
-- **Rate limiting** — Flask-Limiter, default 200/day and 50/hour per client IP; `/health` and `/ready` exempt; disable with `RATELIMIT_ENABLED=false`
+- **Rate limiting** — Flask-Limiter, default 200/day and 50/hour per client IP, counted in Redis (`REDIS_URL`) and, while Redis cannot be reached, by each process for itself; `/health` and `/ready` exempt; disable with `RATELIMIT_ENABLED=false`
 - **Health probes** — `/health` and `/ready`
 - **Celery background tasks** — Experimental: `app/tasks/` defines a worker, but no application code enqueues tasks and the compose worker command points at a module name that does not exist on Linux
 
@@ -208,10 +208,12 @@ curl -X POST http://localhost:5000/api/v1/auth/register \
 docker compose -f docker-compose.test.yml run --rm --build test
 
 # Locally
-pytest tests/unit -q
+TEST_DATABASE_URL=sqlite:////tmp/arcana-test.db pytest
 ```
 
-Measured 2026-12-10 with the CI command above: **629 passed, 5 skipped** (`tests/unit`), line coverage of `app/` **98%** (pytest-cov; CI fails below 80%).
+Measured 2026-12-28 with the CI command above: **867 passed, 0 skipped** (801 in `tests/unit`, 66 in
+`tests/integration`), line coverage of `app/` **99%** (pytest-cov; CI fails below 80%). `tests/unit/test_security/test_route_access.py`
+lists who may call each API route. In CI a skipped test fails the run.
 
 Jenkins additionally runs a layered gRPC integration stage (`deployment/layered/docker-compose-ci-grpc.yml`)
 and a kind-cluster gRPC stage.
