@@ -26,7 +26,8 @@ metadata:
     nginx.ingress.kubernetes.io/enable-cors: "true"
     nginx.ingress.kubernetes.io/cors-allow-methods: "GET, POST, PUT, DELETE, OPTIONS, PATCH"
     nginx.ingress.kubernetes.io/cors-allow-origin: "*"
-    nginx.ingress.kubernetes.io/cors-allow-credentials: "true"
+    # ingress-nginx allows credentials unless told not to
+    nginx.ingress.kubernetes.io/cors-allow-credentials: "false"
 
     # Timeouts
     nginx.ingress.kubernetes.io/proxy-connect-timeout: "10"
