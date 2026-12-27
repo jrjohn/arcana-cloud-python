@@ -211,7 +211,7 @@ docker compose -f docker-compose.test.yml run --rm --build test
 TEST_DATABASE_URL=sqlite:////tmp/arcana-test.db pytest
 ```
 
-Measured 2026-12-27 with the CI command above: **857 passed, 0 skipped** (791 in `tests/unit`, 66 in
+Measured 2026-12-28 with the CI command above: **867 passed, 0 skipped** (801 in `tests/unit`, 66 in
 `tests/integration`), line coverage of `app/` **99%** (pytest-cov; CI fails below 80%). `tests/unit/test_security/test_route_access.py`
 lists who may call each API route. In CI a skipped test fails the run.
 
