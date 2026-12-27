@@ -57,7 +57,10 @@ class Config:
     USER_REPO_URLS = os.getenv('USER_REPO_URLS', 'http://localhost:5002').split(',')
 
     # API rate limiting configuration
-    RATELIMIT_STORAGE_URL = REDIS_URL
+    # Counted in Redis, so that all processes and instances share one count. While Redis cannot
+    # be reached every process counts for itself.
+    RATELIMIT_STORAGE_URI = REDIS_URL
+    RATELIMIT_IN_MEMORY_FALLBACK_ENABLED = True
     RATELIMIT_DEFAULT = "100 per hour"
     # On unless RATELIMIT_ENABLED says otherwise (the CI DAST stack turns it off: ZAP and the
     # authz checks would otherwise only ever see 429s). TestingConfig forces it off.

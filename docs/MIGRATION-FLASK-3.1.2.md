@@ -126,7 +126,7 @@ These are informational warnings and don't affect functionality.
 1. **Address Flask-Limiter Warning** (Production):
    ```python
    # In config.py, add:
-   RATELIMIT_STORAGE_URL = "redis://localhost:6379"
+   RATELIMIT_STORAGE_URI = "redis://localhost:6379"
    ```
 
 2. **Install marshmallow-sqlalchemy** (Optional):

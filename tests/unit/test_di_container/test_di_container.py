@@ -165,35 +165,13 @@ class TestGetContainer:
         assert c1 is c2
 
 
-class TestGetUserService:
-    """Tests for get_user_service() helper"""
+class TestGetServicesBeforeInitialization:
+    """get_user_service() / get_auth_service() on a container nothing was registered in"""
 
-    def test_get_user_service_raises_if_not_initialized(self):
-        """get_user_service should raise KeyError if not registered"""
-        from app.di_container import get_container, get_user_service
+    @pytest.mark.parametrize('getter', ['get_user_service', 'get_auth_service'])
+    def test_raises_if_not_initialized(self, monkeypatch, getter):
+        import app.di_container as di
 
-        container = get_container()
-        # Remove user_service if present to test uninitialized state
-        was_registered = 'user_service' in container._factories
-        if was_registered:
-            # Just ensure it's registered - skip this test
-            pytest.skip("user_service already registered in global container")
-
+        monkeypatch.setattr(di, '_container', DIContainer())
         with pytest.raises(KeyError):
-            get_user_service()
-
-
-class TestGetAuthService:
-    """Tests for get_auth_service() helper"""
-
-    def test_get_auth_service_raises_if_not_initialized(self):
-        """get_auth_service should raise KeyError if not registered"""
-        from app.di_container import get_container, get_auth_service
-
-        container = get_container()
-        was_registered = 'auth_service' in container._factories
-        if was_registered:
-            pytest.skip("auth_service already registered in global container")
-
-        with pytest.raises(KeyError):
-            get_auth_service()
+            getattr(di, getter)()

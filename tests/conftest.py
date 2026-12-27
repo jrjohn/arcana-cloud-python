@@ -3,6 +3,7 @@ Pytest Configuration and Fixtures
 pytest configuration and test fixtures
 """
 import os
+from types import SimpleNamespace
 
 # Test-only values; set before the import below, which reads the environment
 os.environ.setdefault('SECRET_KEY', 'unit-test-flask-value-0123456789abc')
@@ -10,30 +11,46 @@ os.environ.setdefault('JWT_SECRET_KEY', 'unit-test-signing-value-0123456789')
 
 import pytest
 from flask import Flask
-from app import create_app
+from app import create_app, di_container
 from app.extensions import db as _db
 from app.models.user import User, UserRole
-from app.models.oauth_token import OAuthToken
 
 # Test constants (SonarQube S1192 - avoid string literal duplication)
-LOGIN_ENDPOINT = "/api/auth/login"
-REGISTER_ENDPOINT = "/api/auth/register"
-AUTH_ME_ENDPOINT = "/api/auth/me"
+LOGIN_ENDPOINT = "/api/v1/auth/login"
+REGISTER_ENDPOINT = "/api/v1/auth/register"
+AUTH_ME_ENDPOINT = "/api/v1/auth/me"
 TEST_USER_EMAIL = "test@example.com"
 ADMIN_USER_EMAIL = "admin@example.com"
 CONTENT_TYPE_JSON = "application/json"
 
 
+def pytest_sessionfinish(session, exitstatus):
+    """With FAIL_ON_SKIP=1 (the CI test lane sets it) a skipped test fails the run."""
+    if os.getenv('FAIL_ON_SKIP') != '1' or exitstatus != pytest.ExitCode.OK:
+        return
+    reporter = session.config.pluginmanager.get_plugin('terminalreporter')
+    skipped = reporter.stats.get('skipped', [])
+    if skipped:
+        for report in skipped:
+            reporter.write_line(f'SKIPPED IN CI: {report.nodeid}', red=True)
+        session.exitstatus = pytest.ExitCode.TESTS_FAILED
+
+
 @pytest.fixture(scope='session')
 def app() -> Flask:
-    """Create test application"""
+    """Create test application, with a service container of its own (see client)"""
+    others = di_container._container
+    di_container._container = None
     app = create_app('testing')
+    app.extensions['test_container'], di_container._container = di_container._container, others
     return app
 
 
 @pytest.fixture(scope='function')
-def client(app):
+def client(app, monkeypatch):
     """Create test client"""
+    # The container is process-wide, and unit tests put replaced services into it
+    monkeypatch.setattr(di_container, '_container', app.extensions['test_container'])
     deployment_mode = os.getenv('DEPLOYMENT_MODE', 'monolithic')
 
     if deployment_mode == 'microservices':
@@ -290,122 +307,27 @@ def admin_user(app, db, client) -> User:
         return user
 
 
+def _login(client, username: str, password: str) -> dict:
+    """Log in through the API, as a client does; the tokens from the answer"""
+    response = client.post(LOGIN_ENDPOINT, json={'username_or_email': username, 'password': password})
+    assert response.status_code == 200, response.json
+    return response.json['data']
+
+
 @pytest.fixture(scope='function')
-def sample_token(app, db, sample_user, client) -> OAuthToken:
-    """Create sample token"""
-    import logging
-    deployment_mode = os.getenv('DEPLOYMENT_MODE', 'monolithic')
-
-    if deployment_mode in ['layered', 'microservices']:
-        # In layered/microservices mode, use API endpoint to login
-        logging.info("[FIXTURE] sample_token: Attempting login in layered/microservices mode")
-        response = client.post(LOGIN_ENDPOINT, json={
-            'username_or_email': 'testuser',
-            'password': 'TestPass123'
-        })
-
-        logging.info(f"[FIXTURE] sample_token: Login response status: {response.status_code}")
-        if response.status_code == 200:
-            data = response.json
-            logging.info(f"[FIXTURE] sample_token: Login successful, got access token: {data['data']['access_token'][:50]}...")
-            # Create a mock token object for compatibility
-            class MockToken:
-                def __init__(self, access_token, refresh_token=None):
-                    self.access_token = access_token
-                    self.refresh_token = refresh_token
-            mock_token = MockToken(
-                data['data']['access_token'],
-                data['data'].get('refresh_token')
-            )
-            logging.info(f"[FIXTURE] sample_token: Created MockToken with access_token: {mock_token.access_token[:50]}...")
-            return mock_token
-        else:
-            logging.error(f"[FIXTURE] sample_token: Login failed with status {response.status_code}: {response.json}")
-            return None
-
-    # Monolithic mode: use direct service access
-    from app.services.impl.auth_service_impl import AuthServiceImpl
-    from app.repositories.impl.user_repository_impl import UserRepositoryImpl
-    from app.repositories.impl.oauth_token_repository_impl import OAuthTokenRepositoryImpl
-
-    user_repo = UserRepositoryImpl(db.session)
-    token_repo = OAuthTokenRepositoryImpl(db.session)
-    auth_service = AuthServiceImpl(user_repo, token_repo, app.config['JWT_SECRET_KEY'])
-
-    result = auth_service.login(
-        username_or_email='testuser',
-        password='TestPass123'
-    )
-
-    token = token_repo.getByAccessToken(result['access_token'])
-    return token
+def sample_token(sample_user, client) -> SimpleNamespace:
+    """The access and refresh token of the sample user"""
+    return SimpleNamespace(**_login(client, 'testuser', 'TestPass123'))
 
 
 @pytest.fixture(scope='function')
 def auth_headers(sample_token) -> dict:
-    """Create authentication headers"""
-    import logging
-    if sample_token is None:
-        logging.error("[FIXTURE] auth_headers: sample_token is None!")
-        return {
-            'Content-Type': CONTENT_TYPE_JSON
-        }
-
-    logging.info(f"[FIXTURE] auth_headers: Creating headers with token: {sample_token.access_token[:50]}...")
-    headers = {
-        'Authorization': f'Bearer {sample_token.access_token}',
-        'Content-Type': CONTENT_TYPE_JSON
-    }
-    logging.info(f"[FIXTURE] auth_headers: Headers created successfully")
-    return headers
+    """Authentication headers of the sample user"""
+    return {'Authorization': f'Bearer {sample_token.access_token}', 'Content-Type': CONTENT_TYPE_JSON}
 
 
 @pytest.fixture(scope='function')
-def admin_auth_headers(app, db, admin_user, client) -> dict:
-    """Create admin authentication headers"""
-    import logging
-    deployment_mode = os.getenv('DEPLOYMENT_MODE', 'monolithic')
-
-    if deployment_mode in ['layered', 'microservices']:
-        # In layered/microservices mode, use API endpoint to login
-        logging.info("[FIXTURE] admin_auth_headers: Attempting admin login in layered/microservices mode")
-        response = client.post(LOGIN_ENDPOINT, json={
-            'username_or_email': 'admin',
-            'password': 'AdminPass123'
-        })
-
-        logging.info(f"[FIXTURE] admin_auth_headers: Login response status: {response.status_code}")
-        if response.status_code == 200:
-            data = response.json
-            access_token = data["data"]["access_token"]
-            logging.info(f"[FIXTURE] admin_auth_headers: Got admin access token: {access_token[:50]}...")
-            headers = {
-                'Authorization': f'Bearer {access_token}',
-                'Content-Type': CONTENT_TYPE_JSON
-            }
-            logging.info(f"[FIXTURE] admin_auth_headers: Headers created successfully")
-            return headers
-        else:
-            logging.error(f"[FIXTURE] admin_auth_headers: Login failed with status {response.status_code}: {response.json}")
-            return {
-                'Content-Type': CONTENT_TYPE_JSON
-            }
-
-    # Monolithic mode: use direct service access
-    from app.services.impl.auth_service_impl import AuthServiceImpl
-    from app.repositories.impl.user_repository_impl import UserRepositoryImpl
-    from app.repositories.impl.oauth_token_repository_impl import OAuthTokenRepositoryImpl
-
-    user_repo = UserRepositoryImpl(db.session)
-    token_repo = OAuthTokenRepositoryImpl(db.session)
-    auth_service = AuthServiceImpl(user_repo, token_repo, app.config['JWT_SECRET_KEY'])
-
-    result = auth_service.login(
-        username_or_email='admin',
-        password='AdminPass123'
-    )
-
-    return {
-        'Authorization': f'Bearer {result["access_token"]}',
-        'Content-Type': CONTENT_TYPE_JSON
-    }
+def admin_auth_headers(admin_user, client) -> dict:
+    """Authentication headers of the administrator"""
+    token = _login(client, 'admin', 'AdminPass123')['access_token']
+    return {'Authorization': f'Bearer {token}', 'Content-Type': CONTENT_TYPE_JSON}
