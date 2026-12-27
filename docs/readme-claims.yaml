@@ -100,6 +100,8 @@ claims:
     tests:
       - tests/unit/test_security_wiring.py
       - test_cors_allows_only_configured_origins
+      - test_cors_never_allows_credentials
+      - tests/unit/test_cors_deployment_files.py
   - id: rate-limiting
     readme: "Rate limiting"
     wired:

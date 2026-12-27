@@ -54,7 +54,7 @@ measurement behind them in this repo; they were removed on 2026-12-10.
 - **Password hashing** — Werkzeug `generate_password_hash` (no bcrypt)
 - **Input validation** — Marshmallow schemas via `@validate_schema`
 - **SQLAlchemy ORM** data access (parameterised queries)
-- **CORS** — origins from `CORS_ORIGINS` (comma-separated, default `*`), applied to `/api/*`
+- **CORS** — origins from `CORS_ORIGINS` (comma-separated, default `*`), applied to `/api/*`, never with credentials; the nginx proxy adds no CORS headers of its own
 - **Rate limiting** — Flask-Limiter, default 200/day and 50/hour per client IP, counted in Redis (`REDIS_URL`) and, while Redis cannot be reached, by each process for itself; `/health` and `/ready` exempt; disable with `RATELIMIT_ENABLED=false`
 - **Health probes** — `/health` and `/ready`
 - **Celery background tasks** — Experimental: `app/tasks/` defines a worker, but no application code enqueues tasks and the compose worker command points at a module name that does not exist on Linux

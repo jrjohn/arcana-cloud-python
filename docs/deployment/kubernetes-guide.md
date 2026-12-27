@@ -734,7 +734,8 @@ kubectl exec -it $POD_NAME -n arcana-cloud -c controller -- curl localhost:5000/
 
 **CORS Issues:**
 ```bash
-# CORS is configured in ingress.yaml
+# CORS is configured in ingress.yaml, which replaces the application's CORS_ORIGINS answer.
+# Allow credentials only together with a list of origins, never with "*".
 # Check ingress annotations
 kubectl get ingress arcana-cloud-ingress -n arcana-cloud -o yaml | grep cors
 ```

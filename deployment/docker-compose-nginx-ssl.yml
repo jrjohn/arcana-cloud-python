@@ -67,6 +67,8 @@ services:
       - SECRET_KEY=${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
       - JWT_SECRET_KEY=${JWT_SECRET_KEY:?JWT_SECRET_KEY must be set (openssl rand -hex 32)}
       - FLASK_DEBUG=0
+      # Browser origins that may call the API, comma separated
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
       # uWSGI
       - UWSGI_PROCESSES=4
       - UWSGI_THREADS=2
