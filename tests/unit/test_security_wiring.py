@@ -40,6 +40,18 @@ def test_cors_allows_only_configured_origins(app_with):
     assert 'Access-Control-Allow-Origin' not in denied.headers
 
 
+
+@pytest.mark.parametrize('origins', [['*'], ['https://allowed.example']])
+def test_cors_never_allows_credentials(app_with, origins):
+    client = app_with(CORS_ORIGINS=origins).test_client()
+    for method in ('OPTIONS', 'POST'):
+        response = client.open('/api/v1/auth/login', method=method, json={}, headers={
+            'Origin': 'https://allowed.example', 'Access-Control-Request-Method': 'POST'})
+        # the application answers by itself: nginx passes preflights through
+        assert response.headers.get('Access-Control-Allow-Origin') in ('*', 'https://allowed.example')
+        assert 'Access-Control-Allow-Credentials' not in response.headers
+
+
 def test_rate_limiter_returns_429_when_enabled(app_with):
     application = app_with(RATELIMIT_ENABLED=True, RATELIMIT_STORAGE_URI='memory://')
     client = application.test_client()
