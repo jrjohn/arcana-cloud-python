@@ -10,7 +10,7 @@ faker==40.83.0
 black==26.12.0
 flake8==7.5.0
 mypy==2.5.0
-coverage==7.18.0
+coverage==7.18.1
 ruff==0.17.8
 bandit==1.9.4
 pyyaml==6.0.5  # tests read the shipped compose files and manifests
