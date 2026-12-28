@@ -40,7 +40,7 @@ tells the next agent the rules exist. `new-feature.sh` needs `grpcio-tools`
 | Model | `app/models/<x>.py` | SQLAlchemy entities and enums | `app.extensions` |
 | Schemas (DTOs) | `app/schemas/<x>_schema.py` | marshmallow request/response schemas | nothing in `app/` |
 | Mappers | `app/mappers/<x>_mapper.py` | request values → domain values, domain objects → response values | models, utils |
-| Cross-cutting | `app/decorators/` (auth, ownership, validation, `handle_api_errors`), `app/utils/` (exceptions, responses), `app/tasks/` (Celery), `app/Config.py`, `app/Extensions.py` | shared infrastructure | models, utils |
+| Cross-cutting | `app/decorators/` (auth, ownership, validation, `handle_api_errors`), `app/utils/` (exceptions, responses), `app/tasks/` (Celery), `app/config.py`, `app/extensions.py` | shared infrastructure | models, utils |
 
 Direction is one way: controller → service → repository → DAO → model. A lower layer never
 imports a higher one. `app/dao/user_dao.py` and `app/dao/oauth_token_dao.py` are not used by
@@ -110,9 +110,7 @@ docker compose -f docker-compose.test.yml run --rm --build test    # the Jenkins
 
 The second command runs exactly what Jenkins runs:
 `pytest tests/unit -q --tb=short --cov=app --cov-report=xml:/app/cov/coverage.xml --no-header`
-in `Dockerfile.test` (Python 3.15, Linux). Use Docker for it: a bare `pytest` on macOS fails at
-`from app.config import …` because the files are `Config.py` / `Extensions.py` / `Container.py`,
-which only `Dockerfile.test` lowercases. Jenkins runs no linter or type checker; the later
+in `Dockerfile.test` (Python 3.15, Linux). Jenkins runs no linter or type checker; the later
 stages (layered gRPC compose, kind) need the Jenkins host and are not part of local done.
 
 ## 6. Reference

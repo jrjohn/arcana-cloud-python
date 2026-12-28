@@ -5,8 +5,8 @@
 # Contains Python runtime and common dependencies
 # ============================================================================
 
-ARG PYTHON_VERSION=3.14
-FROM python:${PYTHON_VERSION}-slim-bullseye AS base
+ARG PYTHON_VERSION=3.15
+FROM python:${PYTHON_VERSION}-slim AS base
 
 # Build arguments
 ARG BUILD_DATE
@@ -43,7 +43,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     # Network tools
     curl \
     wget \
-    netcat \
+    netcat-openbsd \
     # Security
     ca-certificates \
     # Cleanup

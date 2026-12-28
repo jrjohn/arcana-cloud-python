@@ -13,9 +13,8 @@ omit =
     app/controller_server.py
     app/repository_server.py
     app/service_server.py
-    app/Config.py
+    app/config.py
     app/extensions.py
-    app/Extensions.py
     app/grpc_protos/*
     app/services/adapters/*
     wsgi.py

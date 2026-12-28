@@ -1,13 +1,13 @@
 """
 Extensions and Config Unit Tests
-Covers app/Extensions.py and app/Config.py
+Covers app/extensions.py and app/config.py
 """
 import pytest
 from unittest.mock import MagicMock, patch
 
 
 class TestInitRedis:
-    """Tests for app/Extensions.py init_redis() – lines 43-45"""
+    """Tests for app/extensions.py init_redis() – lines 43-45"""
 
     def test_init_redis_creates_client(self):
         from app.extensions import init_redis
@@ -37,7 +37,7 @@ class TestInitRedis:
 
 
 class TestGetConfig:
-    """Tests for app/Config.py get_config() – line 149"""
+    """Tests for app/config.py get_config() – line 149"""
 
     def test_get_config_development(self):
         from app.config import get_config, DevelopmentConfig
