@@ -346,10 +346,8 @@ security:
 
 ### RBAC
 
-Role-Based Access Control with least privilege:
-- Service accounts per deployment
-- Namespace-scoped roles
-- Minimal required permissions
+The application never calls the Kubernetes API: its service account has no role, and the pods get
+no API token.
 
 ## Troubleshooting
 

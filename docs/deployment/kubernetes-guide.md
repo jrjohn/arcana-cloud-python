@@ -247,7 +247,10 @@ kubectl describe hpa controller-layer-hpa -n arcana-cloud
 
 ---
 
-### Step 10: Apply RBAC (Optional but Recommended)
+### Step 10: Create the service account
+
+The pods name it, so they do not start without it. It has no rights: the application never calls
+the Kubernetes API.
 
 ```bash
 kubectl apply -f k8s/rbac.yaml
@@ -256,8 +259,6 @@ kubectl apply -f k8s/rbac.yaml
 **Verify:**
 ```bash
 kubectl get serviceaccount -n arcana-cloud
-kubectl get role -n arcana-cloud
-kubectl get rolebinding -n arcana-cloud
 ```
 
 ---
