@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.3.32](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.31...v1.3.32) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency coverage to v7.18.1 ([#388](https://github.com/jrjohn/arcana-cloud-python/issues/388)) ([2ab06a4](https://github.com/jrjohn/arcana-cloud-python/commit/2ab06a444d90fb7069531b86284a187b0b6440f0))
+* **deps:** update dependency jrjohn/arcana-arch-qube to v0.8.1 ([#389](https://github.com/jrjohn/arcana-cloud-python/issues/389)) ([f64f42d](https://github.com/jrjohn/arcana-cloud-python/commit/f64f42d37f18537a5235124494804e6542657709))
+* **deps:** update dependency jrjohn/arcana-arch-qube to v0.8.3 ([#390](https://github.com/jrjohn/arcana-cloud-python/issues/390)) ([0bb6d95](https://github.com/jrjohn/arcana-cloud-python/commit/0bb6d9579f325d0404a4c0b7f6fe4db728537b1f))
+* **deps:** update dependency jrjohn/arcana-arch-qube to v0.8.4 ([#393](https://github.com/jrjohn/arcana-cloud-python/issues/393)) ([098276d](https://github.com/jrjohn/arcana-cloud-python/commit/098276d761151f9d1b03ee73209e88e2614c2486))
+* leave CORS to the application and stop allowing credentials at the proxies ([#384](https://github.com/jrjohn/arcana-cloud-python/issues/384)) ([1c8d5f8](https://github.com/jrjohn/arcana-cloud-python/commit/1c8d5f8e16bdb09094fc1c9bbbf5cbaab54782b0))
+* the rate limit counters are kept in Redis, as configured ([6cd27c0](https://github.com/jrjohn/arcana-cloud-python/commit/6cd27c0a67b241ac323a65fbd1de9d218e4791ab))
+
 ## [1.3.31](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.30...v1.3.31) (2026-12-26)
 
 
