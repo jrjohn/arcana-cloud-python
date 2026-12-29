@@ -19,7 +19,7 @@ pyyaml==6.0.5  # tests read the shipped compose files and manifests
 h11==0.16.0
 httpx==0.29.0
 nltk==3.10.4
-anyio==4.16.0
+anyio==4.17.0
 certifi==2026.11.20
 tqdm==4.70.2
 defusedxml==0.7.1
