@@ -97,13 +97,15 @@ pipeline {
                     # globally unique without serializing unit tests across branches.
                     SAFE_REF="$(printf '%s' "${BRANCH_NAME:-local}" | tr -c 'A-Za-z0-9_.-' '-')"
                     COV_NAME="${APP_NAME}-cov-${SAFE_REF}-${BUILD_NUMBER}"
-                    docker rm -f "${COV_NAME}" 2>/dev/null || true
+                    trap 'docker rm -fv "${COV_NAME}" >/dev/null 2>&1 || true' EXIT
+                    trap 'exit 143' TERM INT HUP
+                    docker rm -fv "${COV_NAME}" 2>/dev/null || true
                     docker compose -f docker-compose.test.yml run \
                         --name "${COV_NAME}" --build test
                     rc=$?
                     mkdir -p coverage
                     docker cp "${COV_NAME}:/app/cov/coverage.xml" coverage/coverage.xml || true
-                    docker rm -f "${COV_NAME}" 2>/dev/null || true
+                    docker rm -fv "${COV_NAME}" 2>/dev/null || true
                     exit $rc
                 '''
             }
@@ -198,13 +200,15 @@ pipeline {
                     sh """sonar-scanner -Dsonar.projectKey=python-app -Dsonar.scm.disabled=true"""
                     sh '''
                         set -e
+                        # Not in the log, and to curl through stdin: arguments are visible to other processes.
+                        set +x
                         TOKEN="${SONAR_AUTH_TOKEN:-$SONAR_TOKEN}"
                         RT=.scannerwork/report-task.txt
                         [ -f "$RT" ] || { echo "report-task.txt missing"; exit 1; }
                         CE_TASK_ID=$(grep '^ceTaskId=' "$RT" | cut -d= -f2-)
                         ANALYSIS_ID=""
                         for i in $(seq 1 60); do
-                            RESP=$(curl -s -u "$TOKEN:" "$SONAR_HOST_URL/api/ce/task?id=$CE_TASK_ID")
+                            RESP=$(printf 'user = "%s:"\\n' "$TOKEN" | curl -s -K - "$SONAR_HOST_URL/api/ce/task?id=$CE_TASK_ID")
                             ST=$(echo "$RESP" | grep -o '"status":"[A-Z_]*"' | head -1 | cut -d'"' -f4)
                             echo "  CE status: ${ST:-?} (try $i)"
                             if [ "$ST" = "SUCCESS" ]; then ANALYSIS_ID=$(echo "$RESP" | grep -o '"analysisId":"[^"]*"' | head -1 | cut -d'"' -f4); break;
@@ -212,13 +216,13 @@ pipeline {
                             sleep 5
                         done
                         [ -n "$ANALYSIS_ID" ] || { echo "CE timeout"; exit 1; }
-                        GATE=$(curl -s -u "$TOKEN:" "$SONAR_HOST_URL/api/qualitygates/project_status?analysisId=$ANALYSIS_ID")
+                        GATE=$(printf 'user = "%s:"\\n' "$TOKEN" | curl -s -K - "$SONAR_HOST_URL/api/qualitygates/project_status?analysisId=$ANALYSIS_ID")
                         GST=$(echo "$GATE" | grep -o '"status":"[A-Z]*"' | head -1 | cut -d'"' -f4)
                         echo "Quality gate: ${GST:-UNKNOWN}"
                         if [ "$GST" != "OK" ]; then
                             echo "$GATE"
                             # Name the findings, so the log alone is enough to fix them.
-                            curl -s -u "$TOKEN:" "$SONAR_HOST_URL/api/issues/search?componentKeys=python-app&resolved=false&inNewCodePeriod=true&ps=20" \\
+                            printf 'user = "%s:"\\n' "$TOKEN" | curl -s -K - "$SONAR_HOST_URL/api/issues/search?componentKeys=python-app&resolved=false&inNewCodePeriod=true&ps=20" \\
                                 | grep -oE '"(rule|component|line|message)":("[^"]*"|[0-9]+)' || true
                             exit 1
                         fi
@@ -237,6 +241,8 @@ pipeline {
                     def sqRc = sh(returnStatus: true, script: """
                         SQ="arcana-safe-qube-\$(printf '%s' "\${BRANCH_NAME}-\${BUILD_NUMBER}" | tr -c 'A-Za-z0-9_.-' '-')"
                         trap 'docker rm -fv "\$SQ" >/dev/null 2>&1 || true' EXIT
+                        # sh skips the EXIT trap when Jenkins stops the step (abort, timeout): make TERM a normal exit
+                        trap 'exit 143' TERM INT HUP
                         docker rm -fv "\$SQ" 2>/dev/null || true
                         # Pinned in tools/safe-qube.version; NO :latest fallback (an unpinned image would
                         # change the verdict without a commit here).
@@ -286,7 +292,9 @@ pipeline {
                     # at once used the same name and one's `docker rm -f` deleted the other's container
                     # (arcana-ios PR-14/PR-15, 2026-09-30: "destination ...:/src must be a directory").
                     AQ="arcana-arch-qube-python-$(printf '%s' "${BRANCH_NAME}-${BUILD_NUMBER}" | tr -c 'A-Za-z0-9_.-' '-')"
-                    docker rm -f "$AQ" 2>/dev/null || true
+                    trap 'docker rm -fv "$AQ" >/dev/null 2>&1 || true' EXIT
+                    trap 'exit 143' TERM INT HUP
+                    docker rm -fv "$AQ" 2>/dev/null || true
                     # Version pinned in tools/arch-qube.version (shared with tools/arch-check.sh).
                     # ghcr.io first (public, multi-arch), then arcana.boo. NO :latest fallback:
                     # an unpinned image changes the verdict without a commit in this repo.
@@ -310,7 +318,7 @@ pipeline {
                     set -e
                     mkdir -p arch-qube-reports
                     docker cp "$AQ":/output/. arch-qube-reports/ 2>/dev/null || true
-                    docker rm -f "$AQ" 2>/dev/null || true
+                    docker rm -fv "$AQ" 2>/dev/null || true
                     exit $AQ_RC
                 '''
             }
@@ -362,7 +370,8 @@ pipeline {
                                 echo "signing $REF"
                                 # cosign image is distroless (no shell) and this DinD agent has no
                                 # workspace bind mounts: ship the key in as a tar via docker cp.
-                                KD=$(mktemp -d); trap 'rm -rf "$KD"' EXIT
+                                KD=$(mktemp -d); C=; trap 'rm -rf "$KD"; [ -z "$C" ] || docker rm -fv "$C" >/dev/null 2>&1 || true' EXIT
+                                trap 'exit 143' TERM INT HUP
                                 mkdir "$KD/k"; cp "$COSIGN_KEY_FILE" "$KD/k/cosign.key"; chmod 755 "$KD/k"; chmod 644 "$KD/k/cosign.key"
                                 cp deployment/cosign.pub "$KD/k/cosign.pub"; chmod 644 "$KD/k/cosign.pub"
                                 cosign() {

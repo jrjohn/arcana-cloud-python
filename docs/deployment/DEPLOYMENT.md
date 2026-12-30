@@ -258,7 +258,7 @@ python scripts/deploy.py cleanup --target kubernetes
 # Create namespace
 kubectl apply -f k8s/namespace.yaml
 
-# Create RBAC
+# Create the service account
 kubectl apply -f k8s/rbac.yaml
 
 # Create ConfigMaps and Secrets

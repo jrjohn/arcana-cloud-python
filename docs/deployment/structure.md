@@ -128,7 +128,7 @@ kubectl apply -f .
 - **ingress.yaml**: Nginx ingress with TLS
 - **hpa.yaml**: Horizontal Pod Autoscaler
 - **pvc.yaml**: Persistent volume claims
-- **rbac.yaml**: Role-based access control
+- **rbac.yaml**: Service account of the pods, without rights on the Kubernetes API
 - **README.md**: Detailed documentation
 
 ## 🎯 Choosing the Right Mode
