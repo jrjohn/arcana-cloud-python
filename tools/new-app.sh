@@ -94,7 +94,7 @@ git init -q
 tools/install-hooks.sh >/dev/null
 git add -A
 # --no-verify only for this import commit: every file counts as "added" here, so the hook
-# would judge the template's legacy app/ root modules (Config.py, *_server.py, …) as new
+# would judge the template's legacy app/ root modules (config.py, *_server.py, …) as new
 # flat files. The template itself passes arch-check; every later commit in the product goes
 # through the hook.
 git -c user.name="${GIT_AUTHOR_NAME:-new-app}" -c user.email="${GIT_AUTHOR_EMAIL:-new-app@localhost}" \

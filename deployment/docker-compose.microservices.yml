@@ -187,7 +187,7 @@ services:
     image: arcanacloud/arcana-cloud-monolithic:${VERSION:-latest}
     container_name: arcana-cloud-celery-worker
     restart: unless-stopped
-    command: celery -A app.tasks.CeleryWorker:celery worker --loglevel=info --concurrency=4
+    command: celery -A app.tasks.celery_worker:celery_app worker --loglevel=info --concurrency=4
     environment:
       FLASK_ENV: ${FLASK_ENV:-production}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}

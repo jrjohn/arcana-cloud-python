@@ -29,12 +29,6 @@ RUN /opt/venv/bin/python -m pip uninstall -y -q pip \
     && rm -rf /usr/local/lib/python3*/ensurepip
 ENV PATH="/opt/venv/bin:$PATH"
 COPY . .
-# Fix case-sensitivity: macOS imports use lowercase but files are uppercase
-RUN for f in $(find app -name "*.py" | grep "[A-Z]"); do \
-      dir=$(dirname "$f"); base=$(basename "$f"); \
-      lower=$(echo "$base" | tr "A-Z" "a-z"); \
-      if [ "$base" != "$lower" ]; then mv "$f" "$dir/$lower"; fi; \
-    done
 RUN addgroup -g 10001 app && adduser -u 10001 -G app -H -D -h /app -s /sbin/nologin app
 USER 10001
 EXPOSE 5000

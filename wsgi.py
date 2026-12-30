@@ -15,7 +15,7 @@ app = create_app(config_name)
 application = app
 
 if __name__ == '__main__':
-    port = int(os.getenv('PORT', 5555))
+    port = int(os.getenv('PORT', 5000))
     debug = os.getenv('DEBUG', 'False').lower() == 'true'
 
     app.run(

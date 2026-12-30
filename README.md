@@ -57,7 +57,7 @@ measurement behind them in this repo; they were removed on 2026-12-10.
 - **CORS** — origins from `CORS_ORIGINS` (comma-separated, default `*`), applied to `/api/*`, never with credentials; the nginx proxy adds no CORS headers of its own
 - **Rate limiting** — Flask-Limiter, default 200/day and 50/hour per client IP, counted in Redis (`REDIS_URL`) and, while Redis cannot be reached, by each process for itself; `/health` and `/ready` exempt; disable with `RATELIMIT_ENABLED=false`
 - **Health probes** — `/health` and `/ready`
-- **Celery background tasks** — Experimental: `app/tasks/` defines a worker, but no application code enqueues tasks and the compose worker command points at a module name that does not exist on Linux
+- **Celery background tasks** — Experimental: `app/tasks/` defines a worker, but no application code enqueues tasks
 
 Not provided (removed from earlier README versions): Prometheus metrics / monitoring, XSS input
 sanitisation, bcrypt, mypy in CI.
@@ -82,9 +82,11 @@ python3.15 -m venv venv && source venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 cp .env.example .env            # edit database / Redis settings
 export FLASK_ENV=development    # without it, SECRET_KEY and JWT_SECRET_KEY are required
-python scripts/init_db.py
+python scripts/init_db.py       # creates the tables (drops existing ones) and prints the passwords of the first users
 export DEPLOYMENT_MODE=monolithic
-python wsgi.py
+python wsgi.py                  # port 5000; if macOS AirPlay uses it: PORT=5001 python wsgi.py
+
+# In a second terminal
 curl http://localhost:5000/health   # {"status": "healthy"}
 ```
 
@@ -93,12 +95,21 @@ curl http://localhost:5000/health   # {"status": "healthy"}
 ```bash
 # The compose files have no default signing secrets
 export SECRET_KEY=$(openssl rand -hex 32) JWT_SECRET_KEY=$(openssl rand -hex 32)
+export INTERNAL_API_TOKEN=$(openssl rand -hex 32)      # layered only
 
-# Monolithic (single app container)
-docker compose -f deployment/monolithic/docker-compose.yml up -d
+# The base image of both modes
+docker build -f docker/Dockerfile.base -t arcanacloud/arcana-cloud-base:1.0.0 .
 
-# Layered (Controller / Service / Repository containers)
-docker compose -f deployment/layered/docker-compose.yml up -d
+# Monolithic (single app container): http://localhost:5001
+docker compose -f deployment/monolithic/docker-compose.yml up -d --wait
+# First start only: creates the tables (drops existing ones), prints the passwords of the first users
+docker compose -f deployment/monolithic/docker-compose.yml exec app python scripts/init_db.py
+
+# Layered (Controller / Service / Repository containers): http://localhost:5003
+docker compose -f deployment/monolithic/docker-compose.yml down
+docker compose -f deployment/layered/docker-compose.yml up -d --wait
+# First start only: this mode has its own database
+docker compose -f deployment/layered/docker-compose.yml exec repository-layer python scripts/init_db.py
 ```
 
 ### Configuration

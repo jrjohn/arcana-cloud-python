@@ -4,7 +4,11 @@ Database initialization script
 Creates all tables and optionally seeds data
 """
 import os
+import secrets
 import sys
+
+# The repository root: `python scripts/init_db.py` only puts scripts/ on the path
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Set deployment mode
 os.environ['DEPLOYMENT_MODE'] = 'monolithic'
@@ -13,6 +17,15 @@ os.environ['DEPLOYMENT_LAYER'] = 'monolithic'
 from app import create_app
 from app.extensions import db
 from app.models.user import User, UserRole, UserStatus
+
+def initial_password(variable):
+    """The password from the environment, or a random one that is printed once."""
+    password = os.environ.get(variable)
+    if not password:
+        password = secrets.token_urlsafe(12)
+        print(f"   {variable} is not set, using: {password}")
+    return password
+
 
 def init_database():
     """Initialize database with tables"""
@@ -36,10 +49,11 @@ def init_database():
             # Check if admin exists
             admin = User.query.filter_by(username='admin').first()
             if not admin:
+                admin_password = initial_password('ADMIN_INIT_PASSWORD')
                 admin = User(
                     username='admin',
                     email='admin@arcana.com',
-                    password=os.environ.get('ADMIN_INIT_PASSWORD', ''),
+                    password=admin_password,
                     first_name='System',
                     last_name='Administrator',
                     role=UserRole.ADMIN,
@@ -59,11 +73,12 @@ def init_database():
         print("\n4. Creating test users...")
         try:
             # Create a few test users
+            test_password = initial_password('TEST_USER_PASSWORD')
             test_users = [
                 {
                     'username': 'testuser1',
                     'email': 'testuser1@example.com',
-                    'password': os.environ.get('TEST_USER_PASSWORD', ''),
+                    'password': test_password,
                     'first_name': 'John',
                     'last_name': 'Doe',
                     'role': UserRole.USER
@@ -71,7 +86,7 @@ def init_database():
                 {
                     'username': 'testuser2',
                     'email': 'testuser2@example.com',
-                    'password': os.environ.get('TEST_USER_PASSWORD', ''),
+                    'password': test_password,
                     'first_name': 'Jane',
                     'last_name': 'Smith',
                     'role': UserRole.USER

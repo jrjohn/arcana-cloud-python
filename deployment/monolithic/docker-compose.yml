@@ -83,7 +83,13 @@ services:
     image: arcanacloud/arcana-cloud-monolithic:${VERSION:-latest}
     container_name: arcana-cloud-celery-worker
     restart: unless-stopped
-    command: celery -A app.tasks.CeleryWorker:celery_app worker --loglevel=info --concurrency=4
+    command: celery -A app.tasks.celery_worker:celery_app worker --loglevel=info --concurrency=4
+    healthcheck:  # the image checks a web server, which this container is not
+      test: ["CMD-SHELL", "celery -A app.tasks.celery_worker:celery_app inspect ping -d celery@$$HOSTNAME"]
+      interval: 30s
+      timeout: 20s
+      start_period: 30s
+      retries: 3
     environment:
       FLASK_ENV: ${FLASK_ENV:-production}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
@@ -120,7 +126,9 @@ services:
     image: arcanacloud/arcana-cloud-monolithic:${VERSION:-latest}
     container_name: arcana-cloud-celery-beat
     restart: unless-stopped
-    command: celery -A app.tasks.CeleryWorker:celery_app beat --loglevel=info
+    command: celery -A app.tasks.celery_worker:celery_app beat --loglevel=info
+    healthcheck:
+      disable: true  # the image checks a web server, which this container is not
     environment:
       FLASK_ENV: ${FLASK_ENV:-production}
       SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set (openssl rand -hex 32)}
@@ -155,9 +163,8 @@ services:
       - arcana-network
     volumes:
       - mysql-data:/var/lib/mysql
-      - ./docker/mysql-init:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-root_password}"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "-p${DB_ROOT_PASSWORD:-root_password}"]  # TCP: the temporary server of the first start answers on the socket only
       interval: 10s
       timeout: 5s
       retries: 5
