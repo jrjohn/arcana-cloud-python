@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.3.33](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.32...v1.3.33) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** the smoke test no longer misses text that is there ([#394](https://github.com/jrjohn/arcana-cloud-python/issues/394)) ([581f94b](https://github.com/jrjohn/arcana-cloud-python/commit/581f94b11dc90bdfa072e4848ca808e27c4bebb3))
+* **deps:** update dependency anyio to v4.17.0 ([#397](https://github.com/jrjohn/arcana-cloud-python/issues/397)) ([5ae3ecc](https://github.com/jrjohn/arcana-cloud-python/commit/5ae3ecc0fb0870f2ddb4f2e006c3dfd8026e4509))
+* **deps:** update dependency flask-cors to v6.1.0 ([#396](https://github.com/jrjohn/arcana-cloud-python/issues/396)) ([10d7be2](https://github.com/jrjohn/arcana-cloud-python/commit/10d7be249e6b8e6c3e773b9cd97318a691298d42))
+
 ## [1.3.32](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.31...v1.3.32) (2026-12-29)
 
 
