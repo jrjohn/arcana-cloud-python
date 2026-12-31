@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.34](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.33...v1.3.34) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update dependency celery-redbeat to v2.5.0 ([#400](https://github.com/jrjohn/arcana-cloud-python/issues/400)) ([8c2fc6c](https://github.com/jrjohn/arcana-cloud-python/commit/8c2fc6c2a06c1ece99f78a37a37f16b212701302))
+* make the README quick start work on Linux ([#398](https://github.com/jrjohn/arcana-cloud-python/issues/398)) ([2957ad6](https://github.com/jrjohn/arcana-cloud-python/commit/2957ad6bca83e0aba788c6bb2b4e8822947b8713))
+
 ## [1.3.33](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.32...v1.3.33) (2026-12-30)
 
 
