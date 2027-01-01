@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.35](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.34...v1.3.35) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency celery-redbeat to v2.5.1 ([#401](https://github.com/jrjohn/arcana-cloud-python/issues/401)) ([10a54eb](https://github.com/jrjohn/arcana-cloud-python/commit/10a54eb52a8a67e4c6c19174e66b3429a32653d7))
+
 ## [1.3.34](https://github.com/jrjohn/arcana-cloud-python/compare/v1.3.33...v1.3.34) (2026-12-31)
 
 
